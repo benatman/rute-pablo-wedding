@@ -27,14 +27,13 @@ function Index() {
 
   if (unlocked) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f8f6ef] px-6 text-center">
-        <section className="max-w-lg">
-          <p className="font-serif text-5xl tracking-[0.2em] text-[#7b8060]">R&nbsp;P</p>
-          <div className="mx-auto my-6 h-px w-20 bg-[#b49a65]" />
-          <h1 className="font-serif text-3xl text-[#45483a]">Rute &amp; Pablo</h1>
-          <p className="mt-3 text-sm tracking-[0.25em] text-[#85836f]">21 · 05 · 2027</p>
-          <p className="mt-8 text-sm text-[#777565]">Prévia em preparação</p>
-        </section>
+      <main className="h-screen w-full overflow-hidden bg-[#f5efe7]">
+        <iframe
+          title="Rute & Pablo — casamento"
+          src="/site.html"
+          className="h-full w-full border-0"
+          allow="payment"
+        />
       </main>
     );
   }
