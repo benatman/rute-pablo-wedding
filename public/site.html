@@ -9984,5 +9984,89 @@ body input,body select,body textarea,body button{
 }
 </style>
 
+
+<style id="v134-readable-editorial-type-scale">
+/* Revisão geral de legibilidade: textos corridos mais confortáveis sem competir com os títulos. */
+body p,
+body li,
+body blockquote,
+body figcaption,
+body .description,
+body .lead,
+body .section-intro,
+body .location-meta,
+body .dresscode-card p,
+body .dresscode-guide p,
+body .timeline-content p,
+body .story-copy p,
+body .story-content p,
+body .gift-description,
+body .card-description{
+  font-size:17px !important;
+  line-height:1.8 !important;
+}
+/* Nossa História: textos dos capítulos com mais presença e leitura confortável. */
+#historia .story-copy p,
+#historia .story-content p,
+#historia .chapter-copy p,
+#historia .story-text p{
+  font-size:19px !important;
+  line-height:1.9 !important;
+}
+/* O Grande Dia: descrições dos momentos mais legíveis, mantendo horários e títulos em sua hierarquia. */
+#cerimonia.ceremony-section .timeline-content p{
+  font-size:17px !important;
+  line-height:1.8 !important;
+  max-width:600px !important;
+}
+/* Textos de apoio não devem ficar excessivamente pequenos. */
+#local p,
+#dresscode p,
+#dresscode .dresscode-card p,
+#dresscode .dresscode-guide p{
+  font-size:17px !important;
+  line-height:1.8 !important;
+}
+@media(max-width:700px){
+  body p,
+  body li,
+  body blockquote,
+  body figcaption,
+  body .description,
+  body .lead,
+  body .section-intro,
+  body .location-meta,
+  body .dresscode-card p,
+  body .dresscode-guide p,
+  body .timeline-content p,
+  body .story-copy p,
+  body .story-content p,
+  body .gift-description,
+  body .card-description{
+    font-size:16px !important;
+    line-height:1.75 !important;
+  }
+  #historia .story-copy p,
+  #historia .story-content p,
+  #historia .chapter-copy p,
+  #historia .story-text p{
+    font-size:17px !important;
+    line-height:1.8 !important;
+  }
+  #cerimonia.ceremony-section .timeline-content p{
+    font-size:16px !important;
+    line-height:1.75 !important;
+  }
+  #local p,
+  #dresscode p,
+  #dresscode .dresscode-card p,
+  #dresscode .dresscode-guide p{
+    font-size:16px !important;
+    line-height:1.75 !important;
+  }
+}
+/* Microtextos funcionais e etiquetas continuam discretos por serem metadados. */
+</style>
+
 </body>
 </html>
