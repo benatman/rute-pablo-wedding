@@ -30,7 +30,7 @@ function Index() {
           if (!invitation) return;
           const style = invitation.createElement("style");
           style.id = "invitation-cover-photo";
-          style.textContent = `#inicio.hero { background-image: url("${coverUrl}") !important; background-position: center bottom !important; }`;
+          style.textContent = `#inicio.hero { background-image: url("${coverUrl}") !important; background-position: center 50% !important; }`;
           invitation.getElementById(style.id)?.remove();
           invitation.head.appendChild(style);
         }}
