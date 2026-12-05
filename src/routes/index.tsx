@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import coverAsset from "@/assets/rute-pablo-capa.jpg.asset.json";
 
-const coverUrl = new URL(coverAsset.url, "https://rute-pablo-vale-verde.lovable.app").href;
+
+const coverUrl = "/pablorute-135.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
