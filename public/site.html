@@ -6535,7 +6535,6 @@ footer.wedding-footer{
 <section class="venue" id="local">
 <div class="wrap">
 <div class="venue-header">
-<div class="kicker">LOCAL</div>
 <h2>Vale Verde Serra dos Cristais</h2>
 <p class="lead">Onde a natureza encontra a beleza dos momentos eternos.</p>
 </div>
@@ -10178,6 +10177,11 @@ document.addEventListener('DOMContentLoaded', function () {
     object-position: center !important;
     display: block !important;
   }
+
+/* Local: título em uma única linha, com escala responsiva */
+#local .venue-header{max-width:100%!important;width:100%!important;}
+#local .venue-header h2{white-space:nowrap!important;font-size:clamp(22px,4.4vw,58px)!important;letter-spacing:-.035em!important;}
+@media(max-width:480px){#local .venue-header h2{font-size:clamp(17px,5.2vw,25px)!important;letter-spacing:-.045em!important;}}
 </style>
 
 </body>
