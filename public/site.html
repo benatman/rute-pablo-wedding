@@ -3845,6 +3845,30 @@ header{
   .gift-card .gift-image-wrap{padding:10px !important;}
 }
 
+
+/* Monograma RP integrado ao cabeçalho — sem selo, moldura ou fundo */
+header .brand-logo{
+  width:62px!important;height:62px!important;min-width:0!important;min-height:0!important;
+  flex:0 0 62px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+header .brand-logo .rp-monogram{
+  position:relative;display:block;width:58px;height:58px;color:#4b503f;
+  font-family:"Bodoni  Moda","Didot","Times New Roman",serif;font-weight:400;line-height:1;
+}
+header .brand-logo .rp-letter-r{
+  position:absolute;left:7px;top:1px;font-size:54px;font-style:italic;letter-spacing:-.12em;
+}
+header .brand-logo .rp-letter-p{
+  position:absolute;left:23px;top:8px;font-size:46px;font-style:italic;letter-spacing:-.12em;
+}
+header .brand-logo img{display:none!important;}
+@media(max-width:760px){
+  header .brand-logo{width:50px!important;height:50px!important;flex-basis:50px!important;}
+  header .brand-logo .rp-monogram{transform:scale(.82);transform-origin:center;}
+}
+
 </style>
 <style id="v91-kitchen-image-fix">
 .gift-card[data-cat="Cozinha"] .gift-image-wrap{
@@ -6071,7 +6095,7 @@ footer.wedding-footer{
 </head>
 <body>
 <header>
-<a aria-label="Rute e Pablo" class="brand brand-logo" href="#inicio"><img alt="Monograma R e P" src="/image-005.webp"/></a>
+<a aria-label="Rute e Pablo" class="brand brand-logo" href="#inicio"><span class="rp-monogram" aria-hidden="true"><span class="rp-letter-r">R</span><span class="rp-letter-p">P</span></span></a>
 <nav id="mainNav">
 <a href="#historia">Nossa história</a>
 <a href="#cerimonia">O grande dia</a>
