@@ -10227,5 +10227,68 @@ body .card-description{
 }
 </style>
 
+
+<style id="v137-mobile-story-pairing-fix">
+/* Mobile: cada capítulo permanece unido à sua foto, sempre na mesma ordem. */
+@media (max-width:700px){
+  #historia .story-v102-list{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:42px!important;
+    width:100%!important;
+  }
+  #historia .story-v102-row,
+  #historia .story-v102-row.story-v102-row--reverse{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:18px!important;
+    width:100%!important;
+    min-width:0!important;
+    padding:0!important;
+    margin:0!important;
+    transform:none!important;
+  }
+  #historia .story-v102-row .story-v102-media,
+  #historia .story-v102-row.story-v102-row--reverse .story-v102-media{
+    order:0!important;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    max-width:420px!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:2 / 3!important;
+    align-self:center!important;
+    margin:0 auto!important;
+    flex:none!important;
+  }
+  #historia .story-v102-row .story-v102-copy,
+  #historia .story-v102-row.story-v102-row--reverse .story-v102-copy{
+    order:1!important;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0 2px!important;
+    flex:none!important;
+  }
+  #historia .story-v102-row .story-v102-copy h3{
+    font-size:clamp(27px,7.5vw,34px)!important;
+    line-height:1.12!important;
+    margin:0 0 12px!important;
+  }
+  #historia .story-v102-row .story-v102-copy p{
+    font-size:17px!important;
+    line-height:1.8!important;
+    margin:0!important;
+    overflow-wrap:break-word!important;
+  }
+}
+</style>
+
 </body>
 </html>
