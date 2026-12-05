@@ -10099,5 +10099,88 @@ body .card-description{
 }
 </style>
 
+
+<style id="v136-mobile-responsive-final-pass">
+/* Ajuste de proporções para telas pequenas, preservando a identidade editorial. */
+@media (max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important;}
+  img,svg,iframe,video{max-width:100%;}
+  section{min-width:0;}
+  body p, body li, body blockquote, body figcaption,
+  body .description, body .lead, body .section-intro,
+  body .location-meta, body .gift-description, body .card-description{
+    font-size:16px!important;
+    line-height:1.75!important;
+    overflow-wrap:break-word;
+  }
+
+  /* Nossa História: imagem e texto empilhados, com margens e leitura equilibradas. */
+  #historia.story-minimal-v102{padding:58px 20px 68px!important;}
+  #historia .story-v102-list{width:100%;gap:34px!important;}
+  #historia .story-v102-row,
+  #historia .story-v102-row--reverse{
+    width:100%;min-width:0;gap:20px!important;
+  }
+  #historia .story-v102-media{width:100%!important;max-width:100%!important;}
+  #historia .story-v102-copy{width:100%;max-width:none!important;padding:0!important;}
+  #historia .story-v102-copy h3{
+    font-size:clamp(29px,8vw,36px)!important;
+    line-height:1.12!important;
+    margin-bottom:12px!important;
+  }
+  #historia .story-v102-copy p{
+    max-width:none!important;
+    font-size:18px!important;
+    line-height:1.75!important;
+  }
+  #historia .story-v102-chapter{
+    font-size:11px!important;
+    letter-spacing:.22em!important;
+    margin-bottom:9px!important;
+  }
+  #historia .story-v102-heading p{font-size:16px!important;line-height:1.7!important;}
+
+  /* O Grande Dia: cards em coluna, horários visíveis e textos sem excesso de largura. */
+  #cerimonia.ceremony-section{padding:70px 18px 64px!important;}
+  #cerimonia .ceremony-heading{padding:48px 8px 0!important;margin-bottom:32px!important;}
+  #cerimonia .ceremony-heading h2{font-size:clamp(40px,11vw,54px)!important;line-height:1.05!important;}
+  #cerimonia .ceremony-heading p{font-size:17px!important;line-height:1.7!important;}
+  #cerimonia .wedding-timeline{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;}
+  #cerimonia .wedding-timeline > .timeline-stop,
+  #cerimonia .wedding-timeline > .timeline-stop.local{width:100%!important;min-width:0!important;}
+  #cerimonia .timeline-card,
+  #cerimonia .timeline-stop.local .timeline-card{
+    width:100%!important;min-height:0!important;height:auto!important;
+    padding:25px 19px 24px!important;
+  }
+  #cerimonia .timeline-time{font-size:15px!important;letter-spacing:.2em!important;margin-bottom:13px!important;}
+  #cerimonia .timeline-content{width:100%;min-width:0;}
+  #cerimonia .timeline-content > span{font-size:11px!important;letter-spacing:.18em!important;}
+  #cerimonia .timeline-content h3{font-size:clamp(26px,7.5vw,32px)!important;line-height:1.15!important;}
+  #cerimonia .timeline-content p{font-size:17px!important;line-height:1.7!important;max-width:100%!important;}
+
+  /* Local, dress code e presentes: uma coluna e espaçamentos consistentes. */
+  #local .venue-header h2{font-size:clamp(30px,8vw,40px)!important;line-height:1.12!important;}
+  #local .venue-header p, #local .location-info p{font-size:16px!important;line-height:1.7!important;}
+  #dresscode .dresscode-cards{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;}
+  #dresscode .dresscode-card{min-width:0;padding:28px 22px 26px!important;border-radius:22px!important;}
+  #dresscode .dresscode-card h3{font-size:34px!important;line-height:1.12!important;}
+  #dresscode .dresscode-card p{font-size:16px!important;line-height:1.7!important;}
+  #dresscode .dresscode-note{font-size:14px!important;}
+  .venue-mosaic{grid-template-columns:minmax(0,1fr)!important;}
+  .venue-card{min-width:0;}
+}
+
+@media (max-width:390px){
+  #historia.story-minimal-v102{padding-left:16px!important;padding-right:16px!important;}
+  #historia .story-v102-copy p{font-size:17px!important;line-height:1.72!important;}
+  #cerimonia.ceremony-section{padding-left:14px!important;padding-right:14px!important;}
+  #cerimonia .timeline-card,
+  #cerimonia .timeline-stop.local .timeline-card{padding:22px 16px!important;}
+  #cerimonia .timeline-content p{font-size:16px!important;}
+  #dresscode .dresscode-card{padding-left:18px!important;padding-right:18px!important;}
+}
+</style>
+
 </body>
 </html>
