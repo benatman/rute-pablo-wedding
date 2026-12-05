@@ -6092,6 +6092,35 @@ footer.wedding-footer{
   background-image:none!important;
 }
 </style>
+
+<style id="rp-monogram-final-override">
+/* Correção definitiva: monograma tipográfico integrado, sem moldura ou selo */
+header a.brand.brand-logo{
+  width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
+  flex:0 0 62px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  outline:0!important;
+}
+header a.brand.brand-logo img{display:none!important;}
+header a.brand.brand-logo .rp-monogram{
+  position:relative!important;display:block!important;width:58px!important;height:58px!important;
+  color:#4b503f!important;font-family:"Bodoni Moda","Didot","Times New Roman",serif!important;
+  font-weight:400!important;line-height:1!important;transform:none!important;
+}
+header a.brand.brand-logo .rp-letter-r{
+  position:absolute!important;left:7px!important;top:1px!important;font-size:54px!important;
+  font-style:italic!important;letter-spacing:-.12em!important;
+}
+header a.brand.brand-logo .rp-letter-p{
+  position:absolute!important;left:23px!important;top:8px!important;font-size:46px!important;
+  font-style:italic!important;letter-spacing:-.12em!important;
+}
+@media(max-width:760px){
+  header a.brand.brand-logo{width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;flex-basis:50px!important;}
+  header a.brand.brand-logo .rp-monogram{transform:scale(.82)!important;transform-origin:center!important;}
+}
+</style>
 </head>
 <body>
 <header>
