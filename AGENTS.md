@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Apply cover-photo overrides from the main route after the invitation iframe loads, using the CDN asset pointer; this preserves the oversized legacy HTML and its integrations unchanged.
+- Apply cover-photo overrides from the main route after the invitation iframe loads, resolving the CDN asset pointer against the published Lovable origin for external hosting; this preserves the oversized legacy HTML and its integrations unchanged.

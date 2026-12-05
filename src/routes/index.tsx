@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import coverAsset from "@/assets/rute-pablo-capa.jpg.asset.json";
 
+const coverUrl = new URL(coverAsset.url, "https://rute-pablo-vale-verde.lovable.app").href;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -28,7 +30,7 @@ function Index() {
           if (!invitation) return;
           const style = invitation.createElement("style");
           style.id = "invitation-cover-photo";
-          style.textContent = `#inicio.hero { background-image: url("${coverAsset.url}") !important; background-position: center bottom !important; }`;
+          style.textContent = `#inicio.hero { background-image: url("${coverUrl}") !important; background-position: center bottom !important; }`;
           invitation.getElementById(style.id)?.remove();
           invitation.head.appendChild(style);
         }}
