@@ -8600,38 +8600,7 @@ INVITED_FAMILIES.forEach(group => {
     });
   }
 
-  // Se abrir o HTML localmente, o checkout integrado pode ser bloqueado por CORS.
-  // Mesmo assim, o botão tenta o fluxo real configurado na versão anterior.
-  const infiniteBtn = document.getElementById('infinitePayBtn');
-  if (infiniteBtn) {
-    infiniteBtn.addEventListener('click', async function () {
-      const p = window.__selectedGiftV34;
-      if (!p) return;
-
-      if (typeof createInfinitePayCheckout === 'function') {
-        try {
-          infiniteBtn.disabled = true;
-          infiniteBtn.textContent = 'Gerando checkout...';
-          const url = await createInfinitePayCheckout(p);
-          if (url) {
-            window.location.href = url;
-            return;
-          }
-        } catch (e) {
-          if (success) {
-            success.textContent =
-              'A tela de pagamento está funcionando. Para o checkout real da InfinitePay, abra o site publicado em HTTPS.';
-          }
-        } finally {
-          infiniteBtn.disabled = false;
-          infiniteBtn.textContent = 'Pagar com cartão / InfinitePay';
-        }
-      } else if (success) {
-        success.textContent =
-          'Para pagamento real com cartão, publique o site em HTTPS para ativar a InfinitePay.';
-      }
-    });
-  }
+  // O checkout da InfinitePay é tratado pelo listener atualizado acima.
 })();
 </script>
 <script>
