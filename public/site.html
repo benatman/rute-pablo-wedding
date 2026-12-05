@@ -7648,12 +7648,14 @@ if (infinitePayBtn) {
 
     try {
       const checkoutUrl = await createInfinitePayCheckout(selectedGiftForPix);
-      window.location.href = checkoutUrl;
+      // A InfinitePay não permite checkout dentro de iframe: redireciona a janela principal.
+      window.top.location.href = checkoutUrl;
     } catch (err) {
-      console.error(err);
+      console.error("Falha ao iniciar InfinitePay:", err);
       checkoutSuccess.textContent =
-        "Para usar a InfinitePay, publique o site em HTTPS e habilite o Checkout Integrado na sua conta InfinitePay. " +
-        "O presente e o valor já estão configurados para serem enviados automaticamente.";
+        err instanceof Error
+          ? "Não foi possível conectar à InfinitePay: " + err.message
+          : "Não foi possível conectar à InfinitePay. Tente novamente.";
     } finally {
       infinitePayBtn.disabled = false;
       infinitePayBtn.textContent = oldText;
