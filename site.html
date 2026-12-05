@@ -8257,23 +8257,36 @@ INVITED_FAMILIES.forEach(group => {
   const result = document.getElementById("rsvpResult");
   let activeGroup = null;
 
-  // Sugestões de nomes oficiais, sem duplicar a mesma grafia no autocomplete.
+  // Não oferecer autocomplete/lista geral de convidados.
+  // O convidado precisa digitar o nome completo para localizar o convite.
   if(nameInput){
-    nameInput.setAttribute('list', 'authorizedGuestOptions');
-    const datalist = document.getElementById('authorizedGuestOptions');
-    if(datalist){
-      const seen = new Set();
-      datalist.innerHTML = '';
-      INVITED_FAMILIES.flatMap(group => group.members).forEach(name => {
-        const key = normalizeGuestName(name);
-        if(seen.has(key)) return;
-        seen.add(key);
-        const option = document.createElement('option');
-        option.value = name;
-        datalist.appendChild(option);
-      });
-    }
+    nameInput.removeAttribute('list');
+    nameInput.setAttribute('autocomplete', 'off');
+    nameInput.setAttribute('autocapitalize', 'words');
+    nameInput.setAttribute('spellcheck', 'false');
   }
+
+  function formatGuestName(value){
+    const particles = new Set(['de','da','do','das','dos','e']);
+    return String(value || '')
+      .trim()
+      .replace(/\\s+/g, ' ')
+      .toLocaleLowerCase('pt-BR')
+      .split(' ')
+      .map((word, index) => {
+        if(!word) return word;
+        if(index > 0 && particles.has(word)) return word;
+        return word.charAt(0).toLocaleUpperCase('pt-BR') + word.slice(1);
+      })
+      .join(' ');
+  }
+
+  // Padroniza os nomes que aparecem no RSVP sem alterar a chave de busca.
+  INVITED_FAMILIES.forEach(group => {
+    group.invitationLabel = formatGuestName(group.invitationLabel);
+    group.primary = formatGuestName(group.primary);
+    group.members = group.members.map(formatGuestName);
+  });
 
   function lockForm(){
     activeGroup = null;
