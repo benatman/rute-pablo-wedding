@@ -6045,6 +6045,29 @@ footer.wedding-footer{
 .gift-card[data-cat="Quarto"] .gift-image-wrap img{object-fit:cover;}
 </style>
 
+
+<style id="v130-grande-dia-sem-decoracao">
+/* V130 — remove toda a decoração botânica somente da seção O Grande Dia. */
+#cerimonia.ceremony-section{
+  background:#eeeee8!important;
+  background-image:linear-gradient(180deg,#f2f1eb 0%,#eaeae3 100%)!important;
+}
+#cerimonia.ceremony-section > svg,
+#cerimonia.ceremony-section .ceremony-ornament{
+  display:none!important;
+  visibility:hidden!important;
+}
+#cerimonia.ceremony-section .timeline-card::before,
+#cerimonia.ceremony-section .timeline-card::after,
+#cerimonia.ceremony-section .wedding-timeline::before,
+#cerimonia.ceremony-section .wedding-timeline::after,
+#cerimonia.ceremony-section::before,
+#cerimonia.ceremony-section::after{
+  content:none!important;
+  display:none!important;
+  background-image:none!important;
+}
+</style>
 </head>
 <body>
 <header>
