@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const payload = {
       handle: "pablo-tavares",
       order_nsu: orderNsu,
-      redirect_url: origin + "/site.html?presente=obrigado&order_nsu=" + encodeURIComponent(orderNsu),
+      redirect_url: origin + "/?presente=obrigado&order_nsu=" + encodeURIComponent(orderNsu),
       items: [{
         quantity: 1,
         price: Math.round(price * 100),
