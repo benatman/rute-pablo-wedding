@@ -1,6 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import coverAsset from "@/assets/rute-pablo-capa.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Rute & Pablo | Casamento — 21.05.2027" },
+      { name: "description", content: "Celebre o casamento de Rute e Pablo em 21 de maio de 2027. Confira o convite, o local e confirme sua presença." },
+      { property: "og:title", content: "Rute & Pablo | Casamento — 21.05.2027" },
+      { property: "og:description", content: "O convite de casamento de Rute e Pablo: nossa história, cerimônia e confirmação de presença." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
@@ -12,6 +23,15 @@ function Index() {
         src="/site.html"
         className="h-full w-full border-0"
         allow="payment"
+        onLoad={(event) => {
+          const invitation = event.currentTarget.contentDocument;
+          if (!invitation) return;
+          const style = invitation.createElement("style");
+          style.id = "invitation-cover-photo";
+          style.textContent = `#inicio.hero { background-image: url("${coverAsset.url}") !important; background-position: center bottom !important; }`;
+          invitation.getElementById(style.id)?.remove();
+          invitation.head.appendChild(style);
+        }}
       />
     </main>
   );
