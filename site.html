@@ -8424,12 +8424,16 @@ INVITED_FAMILIES.forEach(group => {
   }
 
   if(nameInput){
+    // Não consultar durante a digitação: "Benami" pode ser o início
+    // de "Benami Tavares". Validar somente ao sair do campo.
     nameInput.addEventListener('input', function(){
       lockForm();
       lookupMessage.textContent = '';
       lookupMessage.className = 'guest-lookup-message full';
-      clearTimeout(window.__guestLookupTimer);
-      window.__guestLookupTimer = setTimeout(lookupGuest, 180);
+    });
+    nameInput.addEventListener('blur', function(){
+      nameInput.value = formatGuestName(nameInput.value);
+      lookupGuest();
     });
   }
   if(guestsInput){
