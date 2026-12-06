@@ -8117,16 +8117,17 @@ INVITED_FAMILIES.forEach(group => {
   }
 
   if(nameInput){
-    nameInput.addEventListener('blur', function(){
-      nameInput.value = formatGuestName(nameInput.value);
-      lookupGuest();
-    });
+    // No celular, não consultar enquanto a pessoa digita: nomes como
+    // "Benami" podem ser apenas o começo de "Benami Tavares".
+    // A busca acontece somente quando o campo perde o foco.
     nameInput.addEventListener('input', function(){
       lockForm();
       lookupMessage.textContent = '';
       lookupMessage.className = 'guest-lookup-message full';
-      clearTimeout(window.__guestLookupTimer);
-      window.__guestLookupTimer = setTimeout(lookupGuest, 180);
+    });
+    nameInput.addEventListener('blur', function(){
+      nameInput.value = formatGuestName(nameInput.value);
+      lookupGuest();
     });
   }
   if(guestsInput){
