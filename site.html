@@ -8271,6 +8271,7 @@ firstNameGroups.forEach((matches, firstName) => {
 (function(){
   const form = document.getElementById("rsvpForm");
   const nameInput = document.getElementById("name");
+  const phoneInput = document.getElementById("phone");
   const attendance = document.getElementById("attendance");
   const guestsInput = document.getElementById("guests");
   const familyWrap = document.getElementById("familyMembersWrap");
@@ -8329,11 +8330,35 @@ firstNameGroups.forEach((matches, firstName) => {
     if(familyWrap) familyWrap.classList.remove('visible');
     if(familyMembers) familyMembers.innerHTML = '';
     if(result) result.textContent = '';
+    if(phoneInput) phoneInput.value = '';
+  }
+
+  let phoneLookupSequence = 0;
+  async function fillInvitationPhone(group){
+    const sequence = ++phoneLookupSequence;
+    if(!phoneInput) return;
+    phoneInput.value = '';
+    try{
+      const response = await fetch('https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-invitation-phone', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'sb_publishable_rxuEEibOL50SssR5nnBhwg_daaVV5ZN'
+        },
+        body: JSON.stringify({ name: nameInput.value.trim(), invitationLabel: group.invitationLabel })
+      });
+      if(!response.ok) return;
+      const data = await response.json();
+      if(sequence !== phoneLookupSequence || activeGroup !== group || !data.phone) return;
+      phoneInput.value = data.phone;
+      phoneInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }catch(error){ console.warn('Consulta de telefone do convite:', error); }
   }
 
   function unlockForm(group){
     activeGroup = group;
     window.__rpActiveInvitationLabel = group.invitationLabel;
+    fillInvitationPhone(group);
     if(attendance) attendance.disabled = false;
     if(guestsInput){
       guestsInput.value = group.members.length;
