@@ -7357,6 +7357,7 @@ async function createInfinitePayCheckout(product) {
     body: JSON.stringify({
       name: product.name,
       price: Number(product.price),
+      amount: Number(product.price),
       payer_name: document.getElementById("name")?.value.trim() || null
     })
   });
