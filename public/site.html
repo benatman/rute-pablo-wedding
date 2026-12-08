@@ -7409,534 +7409,548 @@ if (qs.get("presente") === "obrigado") {
 <script>
 /* V131 — lista oficial de 134 convidados, distribuída em 49 convites.
    Todos iniciam como pendentes. Nomes repetidos pedem seleção do convite correto. */
+/* Lista atualizada a partir da planilha: 137 pessoas em 50 convites.
+   Busca por nome completo; primeiro nome funciona quando é único na lista. */
 const INVITED_FAMILIES = [
   {
     "id": "convite-01",
-    "invitationLabel": "MARCOS E ADRIANA",
-    "primary": "ADRIANA",
+    "invitationLabel": "Noivos",
+    "primary": "Pablo Ribeiro Tavares",
     "members": [
-      "ADRIANA",
-      "MARCOS"
+      "Pablo Ribeiro Tavares",
+      "Rute Alves dos Santos"
     ],
     "status": "pending"
   },
   {
     "id": "convite-02",
-    "invitationLabel": "BRUNO E FAMÍLIA",
-    "primary": "AGHATA",
+    "invitationLabel": "Ricardo e Família",
+    "primary": "Ricardo Rocha Tavares",
     "members": [
-      "AGHATA",
-      "BRUNO",
-      "STELLA",
-      "YASMIN"
+      "Ricardo Rocha Tavares",
+      "Kelly Cristina Oliveira Tavares",
+      "Heloá Oliveira Tavares"
     ],
     "status": "pending"
   },
   {
     "id": "convite-03",
-    "invitationLabel": "MARCILENE E ALEX",
-    "primary": "ALEX",
+    "invitationLabel": "Arthur e Gabriella",
+    "primary": "Gabriella Azevedo Lima",
     "members": [
-      "ALEX",
-      "MARCILENE"
+      "Gabriella Azevedo Lima",
+      "Arthur Vinicius Oliveira Tavares"
     ],
     "status": "pending"
   },
   {
     "id": "convite-04",
-    "invitationLabel": "ALINE E FAMÍLIA",
-    "primary": "ALINE",
+    "invitationLabel": "Benami e Família",
+    "primary": "Benami Oesias Rocha Tavares",
     "members": [
-      "ALINE",
-      "BIANCA ROCHA",
-      "DANIELY",
-      "FÁBIO",
-      "IGOR",
-      "RAFAEL ROCHA"
+      "Benami Oesias Rocha Tavares",
+      "Juliana Pietropoli Ribeiro Tavares",
+      "Pietro Ribeiro Tavares",
+      "Julia Dutra Lima"
     ],
     "status": "pending"
   },
   {
     "id": "convite-05",
-    "invitationLabel": "ANA PAULA E FAMÍLIA",
-    "primary": "ANA PAULA",
+    "invitationLabel": "Leandro e Família",
+    "primary": "Leandro Oliveira Gonçalves",
     "members": [
-      "ANA PAULA",
-      "CRISCIA LAURA",
-      "EMILY",
-      "LUCAS",
-      "RODRIGO"
+      "Leandro Oliveira Gonçalves",
+      "Ligia Pietropoli Ribeiro Gonçalves",
+      "Luan Ribeiro Gonçalves",
+      "Lorenzo Ribeiro Gonçalves",
+      "Luigi Ribeiro Gonçalves",
+      "Marya Eduarda Vieira Fernandes"
     ],
     "status": "pending"
   },
   {
     "id": "convite-06",
-    "invitationLabel": "JANINHA E FAMILIA",
-    "primary": "ANALICE",
+    "invitationLabel": "Yago e Raquel",
+    "primary": "Yago Junqueira Amancio",
     "members": [
-      "ANALICE",
-      "GABRIEL",
-      "JANITA JANE"
+      "Yago Junqueira Amancio",
+      "Raquel Pereira do Nascimento Amancio"
     ],
     "status": "pending"
   },
   {
     "id": "convite-07",
-    "invitationLabel": "ANDREIA",
-    "primary": "ANDREIA",
+    "invitationLabel": "Aline e Família",
+    "primary": "Rafael Rocha de Jesus",
     "members": [
-      "ANDREIA",
-      "Diogines"
+      "Rafael Rocha de Jesus",
+      "Bianca Letícia Rocha de Jesus",
+      "Fábio Lilian de Jesus",
+      "Aline Rocha Tavares",
+      "Daniely Andrade do Nascimento",
+      "Igor Henrique do Nascimento"
     ],
     "status": "pending"
   },
   {
     "id": "convite-08",
-    "invitationLabel": "ANGELA CRISTINA",
-    "primary": "ANGELA CRISTINA",
+    "invitationLabel": "Gabriel Felipe",
+    "primary": "Ana Cristina da Silva",
     "members": [
-      "ANGELA CRISTINA",
-      "MAURO"
+      "Ana Cristina da Silva",
+      "Gabriel Felipe da Silva"
     ],
     "status": "pending"
   },
   {
     "id": "convite-09",
-    "invitationLabel": "ARTHUR E GABRIELLA",
-    "primary": "Arthur",
+    "invitationLabel": "Lucas Henrique e Lais",
+    "primary": "Lucas Herique Alves da Silva",
     "members": [
-      "Arthur",
-      "Gabriella"
+      "Lucas Herique Alves da Silva",
+      "Laís Canuto Leite"
     ],
     "status": "pending"
   },
   {
     "id": "convite-10",
-    "invitationLabel": "BARBARA E VINICIUS",
-    "primary": "BARBARA",
+    "invitationLabel": "Bruno e Família",
+    "primary": "Bruno Rocha de Souza",
     "members": [
-      "BARBARA",
-      "VINICIUS"
+      "Bruno Rocha de Souza",
+      "Yasmin Maria da Conceição",
+      "Stella Maria Rocha de Souza",
+      "Agatha Maria Rocha de Souza"
     ],
     "status": "pending"
   },
   {
     "id": "convite-11",
-    "invitationLabel": "BENAMI(VÔ) E GISELE",
-    "primary": "BENAMI",
+    "invitationLabel": "Charles e Família",
+    "primary": "Charles dias nascimento",
     "members": [
-      "BENAMI",
-      "GISELE"
+      "Charles dias nascimento",
+      "Josiane Silva Cinquini",
+      "Maria Eduarda Silva dias nascimento"
     ],
     "status": "pending"
   },
   {
     "id": "convite-12",
-    "invitationLabel": "BENAMI E FAMÍLIA",
-    "primary": "BENAMI TAVARES",
+    "invitationLabel": "Coronel Caspirro",
+    "primary": "Samuel Mendes Caspirro",
     "members": [
-      "BENAMI TAVARES",
-      "Julia",
-      "JULIANA TAVARES",
-      "PIETRO"
+      "Samuel Mendes Caspirro",
+      "Sandra Gabriel Caspirro"
     ],
     "status": "pending"
   },
   {
     "id": "convite-13",
-    "invitationLabel": "BENJAMIM E DIVA",
-    "primary": "BENJAMIM",
+    "invitationLabel": "Leonardo e Camila",
+    "primary": "Leonardo Chioqueti Tavares",
     "members": [
-      "BENJAMIM",
-      "DIVA"
+      "Leonardo Chioqueti Tavares",
+      "Camila Albuquerque de Oliveira"
     ],
     "status": "pending"
   },
   {
     "id": "convite-14",
-    "invitationLabel": "LEONARDO E CAMILA",
-    "primary": "CAMILA",
+    "invitationLabel": "Jonatas e Família",
+    "primary": "Jonatas Pietropoli Ribeiro",
     "members": [
-      "CAMILA",
-      "LEONARDO"
+      "Jonatas Pietropoli Ribeiro",
+      "Jessica Alves Pietropoli Ribeiro",
+      "Stella Alves Pietropoli Ribeiro",
+      "Lara Alves Pietropoli Ribeiro"
     ],
     "status": "pending"
   },
   {
     "id": "convite-15",
-    "invitationLabel": "CHARLES E FAMILIA",
-    "primary": "CHARLES",
+    "invitationLabel": "Sueli",
+    "primary": "Sueli Pietropoli Ribeiro",
     "members": [
-      "CHARLES",
-      "JOSI",
-      "MARIA EDUARDA"
+      "Sueli Pietropoli Ribeiro"
     ],
     "status": "pending"
   },
   {
     "id": "convite-16",
-    "invitationLabel": "JAQUELINE E FAMILIA",
-    "primary": "CHLOÉ",
+    "invitationLabel": "Daniel e Família",
+    "primary": "Nicole Ribeiro Soares Frazão",
     "members": [
-      "CHLOÉ",
-      "CRISTIANO",
-      "JAQUELINE"
+      "Nicole Ribeiro Soares Frazão",
+      "Daniel Rodrigues Souza Frazão",
+      "Vicente Ribeiro Frazão"
     ],
     "status": "pending"
   },
   {
     "id": "convite-17",
-    "invitationLabel": "DAGMAR E RUBENS",
-    "primary": "DAGMAR",
+    "invitationLabel": "Felipe Sousa e Família",
+    "primary": "Felipe Souza Santos",
     "members": [
-      "DAGMAR",
-      "RUBENS"
+      "Felipe Souza Santos",
+      "Emelly Cristiane da Silva",
+      "Helena Cipriano Santos",
+      "Isis Cipriano Santos"
     ],
     "status": "pending"
   },
   {
     "id": "convite-18",
-    "invitationLabel": "DANIEL E FAMÍLIA",
-    "primary": "DANIEL",
+    "invitationLabel": "Fatima e Fernanda",
+    "primary": "Fátima Aparecida Faria de Souza",
     "members": [
-      "DANIEL",
-      "NICOLE",
-      "VICENTE"
+      "Fátima Aparecida Faria de Souza",
+      "Fernanda Souza Santos"
     ],
     "status": "pending"
   },
   {
     "id": "convite-19",
-    "invitationLabel": "DANILO VAZ E LUIZ",
-    "primary": "DANILO",
+    "invitationLabel": "Jaqueline e Família",
+    "primary": "Jaqueline Souza Santos",
     "members": [
-      "DANILO",
-      "LUIZ"
+      "Jaqueline Souza Santos",
+      "Cristiano Marques Gama",
+      "Chloé Santos Gama"
     ],
     "status": "pending"
   },
   {
     "id": "convite-20",
-    "invitationLabel": "DENISE E JOSÉ AILTON",
-    "primary": "DENISE",
+    "invitationLabel": "Ana Paula e Família",
+    "primary": "Rodrigo Rocha Tavares",
     "members": [
-      "DENISE",
-      "JOSÉ AILTON"
+      "Rodrigo Rocha Tavares",
+      "Ana Paula Chioqueti Tavares",
+      "Lucas Chioqueti Tavares",
+      "Criscia Laura Chioqueti Tavares",
+      "Emelly Gomes de Sousa"
     ],
     "status": "pending"
   },
   {
     "id": "convite-21",
-    "invitationLabel": "ELAINE E FAMILIA",
-    "primary": "ELAINE",
+    "invitationLabel": "Angela Cristina",
+    "primary": "Angela Cristina Rocha Nunes",
     "members": [
-      "ELAINE",
-      "HEITOR",
-      "PAULO VICTOR"
+      "Angela Cristina Rocha Nunes",
+      "Mauro Luiz mariano"
     ],
     "status": "pending"
   },
   {
     "id": "convite-22",
-    "invitationLabel": "ISAQUE",
-    "primary": "ELISABETE",
+    "invitationLabel": "Ronaldo Júnior e Família",
+    "primary": "Ronaldo da Silva Júnior",
     "members": [
-      "ELISABETE",
-      "ISAQUE"
+      "Ronaldo da Silva Júnior",
+      "Emily Oliveira Silva Scholze",
+      "Lorenzo Oliveira Silva"
     ],
     "status": "pending"
   },
   {
     "id": "convite-23",
-    "invitationLabel": "FELIPE SOUZA E FAMILIA",
-    "primary": "EMILLE",
+    "invitationLabel": "Tays e Família",
+    "primary": "Renato Luiz Tezzei",
     "members": [
-      "EMILLE",
-      "FELIPE SOUZA",
-      "HELENA",
-      "ISIS"
+      "Renato Luiz Tezzei",
+      "Tays Alves Tezzei",
+      "Luíza Alves Tezzei",
+      "Nicolle Alves Tezzei",
+      "João Otavio Souza de Oliveira"
     ],
     "status": "pending"
   },
   {
     "id": "convite-24",
-    "invitationLabel": "RONALDO JÚNIOR E FAMÍLIA",
-    "primary": "EMILLY",
+    "invitationLabel": "Dagmar e Rubens",
+    "primary": "Rubens Petri Júnior",
     "members": [
-      "EMILLY",
-      "LORENZO",
-      "RONALDO JR"
+      "Rubens Petri Júnior",
+      "Dagmar Batista de Souza Petri"
     ],
     "status": "pending"
   },
   {
     "id": "convite-25",
-    "invitationLabel": "EMILLY E RICARDO",
-    "primary": "EMILLY",
+    "invitationLabel": "Família Jhow Car",
+    "primary": "Jhonatas Meira Tomaz",
     "members": [
-      "EMILLY",
-      "EMMANUELLY",
-      "KALEB",
-      "RICARDO"
+      "Jhonatas Meira Tomaz",
+      "Jessica Meira Tomaz"
     ],
     "status": "pending"
   },
   {
     "id": "convite-26",
-    "invitationLabel": "ERLANGE E FAMILIA",
-    "primary": "ERLANGE",
+    "invitationLabel": "Erlange e Família",
+    "primary": "Erlange Resende Silva",
     "members": [
-      "ERLANGE",
-      "KLEBER",
-      "RODRIGO"
+      "Erlange Resende Silva",
+      "Kleber de Paula Silva",
+      "Rodrigo Gomes"
     ],
     "status": "pending"
   },
   {
     "id": "convite-27",
-    "invitationLabel": "CORONEL CASPIRRO",
-    "primary": "ESPOSA CASPIRRO",
+    "invitationLabel": "Edson e Família",
+    "primary": "Edson Telles",
     "members": [
-      "ESPOSA CASPIRRO",
-      "SAMUEL MENDES CASPIRRO"
+      "Edson Telles",
+      "Denise Telles"
     ],
     "status": "pending"
   },
   {
     "id": "convite-28",
-    "invitationLabel": "MAYARA E FABRICIO",
-    "primary": "FABRICIO",
+    "invitationLabel": "Denise e José Ailton",
+    "primary": "Denise Pietropoli Ribeiro",
     "members": [
-      "FABRICIO",
-      "MAYARA"
+      "Denise Pietropoli Ribeiro",
+      "José Ailton dos Santos"
     ],
     "status": "pending"
   },
   {
     "id": "convite-29",
-    "invitationLabel": "FATIMA E FERNANDA",
-    "primary": "FATIMA",
+    "invitationLabel": "José e Teresa",
+    "primary": "Teresa Maria da Silva",
     "members": [
-      "FATIMA",
-      "FERNANDA"
+      "Teresa Maria da Silva",
+      "José Alves dos Santos Filho"
     ],
     "status": "pending"
   },
   {
     "id": "convite-30",
-    "invitationLabel": "THIAGO E FAMÍLIA",
-    "primary": "FELIPE",
+    "invitationLabel": "Benami (Vô) e Gisele",
+    "primary": "Benami Posso Tavares",
     "members": [
-      "FELIPE",
-      "FLAVIA",
-      "SANTIAGO",
-      "THIAGO"
+      "Benami Posso Tavares",
+      "Giselle Uliana Tavares"
     ],
     "status": "pending"
   },
   {
     "id": "convite-31",
-    "invitationLabel": "FELIPE E FAMÍLIA",
-    "primary": "FELIPE ROCHA TAVARES",
+    "invitationLabel": "Benjamin e Diva",
+    "primary": "Benjamin Posso Tavares",
     "members": [
-      "FELIPE ROCHA TAVARES",
-      "MICHELE TAVARES"
+      "Benjamin Posso Tavares",
+      "Diva de Almeida Tavares"
     ],
     "status": "pending"
   },
   {
     "id": "convite-32",
-    "invitationLabel": "GABRIELLA E KEVIM",
-    "primary": "GABI",
+    "invitationLabel": "Jeus e Família",
+    "primary": "Jeus Pinheiro e Olanda",
     "members": [
-      "GABI",
-      "KEVIN"
+      "Jeus Pinheiro e Olanda",
+      "Izabel daRocha Olanda",
+      "Heoisa Rocha Olanda"
     ],
     "status": "pending"
   },
   {
     "id": "convite-33",
-    "invitationLabel": "GABRIEL FELIPE",
-    "primary": "GABRIEL FELIPE",
+    "invitationLabel": "Marcielene e Alex",
+    "primary": "Marcilene Pereira dos Santos Mercante",
     "members": [
-      "GABRIEL FELIPE"
+      "Marcilene Pereira dos Santos Mercante",
+      "Alexandro de Almeida Mercante"
     ],
     "status": "pending"
   },
   {
     "id": "convite-34",
-    "invitationLabel": "TAINAH E GLAUCO",
-    "primary": "GLAUCO",
+    "invitationLabel": "Matheus e Família",
+    "primary": "Matheus Rocha de Olanda",
     "members": [
-      "GLAUCO",
-      "TAINAH"
+      "Matheus Rocha de Olanda",
+      "Thamires Cotrim Reatto de Olanda",
+      "Vicente Reatto de Olanda"
     ],
     "status": "pending"
   },
   {
     "id": "convite-35",
-    "invitationLabel": "RICARDO E FAMÍLIA",
-    "primary": "HELOÁ",
+    "invitationLabel": "Marcos e Adriana",
+    "primary": "Marcos Martins de Araújo",
     "members": [
-      "HELOÁ",
-      "KELLY",
-      "RICARDO"
+      "Marcos Martins de Araújo",
+      "Adriana Ferreira Rodrigues Araujo"
     ],
     "status": "pending"
   },
   {
     "id": "convite-36",
-    "invitationLabel": "JEUS E FAMILIA",
-    "primary": "HELOISA",
+    "invitationLabel": "Emilly e Ricardo",
+    "primary": "Emmily Ferreira Rodrigues Araujo",
     "members": [
-      "HELOISA",
-      "IZABEL",
-      "JEUS"
+      "Emmily Ferreira Rodrigues Araujo",
+      "Ricardo Elias",
+      "Kaleb Araújo",
+      "Emanuelly Araújo"
     ],
     "status": "pending"
   },
   {
     "id": "convite-37",
-    "invitationLabel": "KAIQUE E FAMILIA",
-    "primary": "ISAQUE",
+    "invitationLabel": "Mayara e Fabricio",
+    "primary": "Mayara Ferreira Rodrigues de Araújo",
     "members": [
-      "ISAQUE",
-      "KAIQUE",
-      "SARA",
-      "STELLA"
+      "Mayara Ferreira Rodrigues de Araújo",
+      "Fabrício dos Santos Gomes"
     ],
     "status": "pending"
   },
   {
     "id": "convite-38",
-    "invitationLabel": "JESSICA E FAMILIA",
-    "primary": "JESSICA",
+    "invitationLabel": "Danilo Vaz e Luiz",
+    "primary": "Danilo Vaz",
     "members": [
-      "JESSICA",
-      "JONATAS",
-      "LARA",
-      "STELLA"
+      "Danilo Vaz",
+      "Luiz Henrique Ferreira"
     ],
     "status": "pending"
   },
   {
     "id": "convite-39",
-    "invitationLabel": "FAMÍLIA JHOW CAR",
-    "primary": "JÉSSICA MEIRA",
+    "invitationLabel": "Andreia",
+    "primary": "Andreia Santos de Oliveira",
     "members": [
-      "JÉSSICA MEIRA",
-      "JHONATAS MEIRA"
+      "Andreia Santos de Oliveira",
+      "Diógenes Jesuino de Brito"
     ],
     "status": "pending"
   },
   {
     "id": "convite-40",
-    "invitationLabel": "TAYS E FAMILIA",
-    "primary": "JOAO OTAVIO",
+    "invitationLabel": "Janinha e Família",
+    "primary": "Gabriel Pinheiro de Brito",
     "members": [
-      "JOAO OTAVIO",
-      "LUIZA",
-      "NICOLLE",
-      "RENATO",
-      "TAYS"
+      "Gabriel Pinheiro de Brito",
+      "Genitajane Pinheiro de Olanda",
+      "Analicia Barbosa Vidal"
     ],
     "status": "pending"
   },
   {
     "id": "convite-41",
-    "invitationLabel": "JOICE E SURIEL",
-    "primary": "JOICE",
+    "invitationLabel": "Felipe e Família",
+    "primary": "Felipe Rocha Tavares",
     "members": [
-      "JOICE",
-      "SURIEL"
+      "Felipe Rocha Tavares",
+      "Michelle Santos Tavares"
     ],
     "status": "pending"
   },
   {
     "id": "convite-42",
-    "invitationLabel": "JOSÉ E TERESA",
-    "primary": "JOSE",
+    "invitationLabel": "Gabriella e Kevim",
+    "primary": "GabrielleAparecida Santos Mariace",
     "members": [
-      "JOSE",
-      "TERESA"
+      "GabrielleAparecida Santos Mariace",
+      "Kelvin Souza Dantas"
     ],
     "status": "pending"
   },
   {
     "id": "convite-43",
-    "invitationLabel": "LUCAS HENRIQUE E LAIS",
-    "primary": "LAIS",
+    "invitationLabel": "Tainah e Glauco",
+    "primary": "Tainah Jokinen Nunes",
     "members": [
-      "LAIS",
-      "LUCAS HENRIQUE"
+      "Tainah Jokinen Nunes",
+      "Glauco Luiz Gomes Bronstein"
     ],
     "status": "pending"
   },
   {
     "id": "convite-44",
-    "invitationLabel": "LEANDRO E FAMÍLIA",
-    "primary": "LEANDRO",
+    "invitationLabel": "Natalia Molina e Victor",
+    "primary": "Natalia Aparecida Valin Molina",
     "members": [
-      "LEANDRO",
-      "LIGIA",
-      "LORENZO",
-      "LUAN",
-      "LUIGI",
-      "MARIA EDUARDA"
+      "Natalia Aparecida Valin Molina",
+      "Victor Monteiro da Silva"
     ],
     "status": "pending"
   },
   {
     "id": "convite-45",
-    "invitationLabel": "MATHEUS E FAMILIA",
-    "primary": "MATHEUS",
+    "invitationLabel": "Barbara e Vinicius",
+    "primary": "Barbara Kurgonas",
     "members": [
-      "MATHEUS",
-      "THAMIRES",
-      "VICENTE"
+      "Barbara Kurgonas",
+      "Vinicius Durval Badain de Abulquerque"
     ],
     "status": "pending"
   },
   {
     "id": "convite-46",
-    "invitationLabel": "NATALIA MOLINA E VICTOR",
-    "primary": "NATALIA MOLINA",
+    "invitationLabel": "Joice e Suriel",
+    "primary": "Joice Kely da Silva Ribeiro",
     "members": [
-      "NATALIA MOLINA",
-      "VICTOR"
+      "Joice Kely da Silva Ribeiro",
+      "Suriel Ribeiro dos Santos"
     ],
     "status": "pending"
   },
   {
     "id": "convite-47",
-    "invitationLabel": "NOIVOS",
-    "primary": "PABLO",
+    "invitationLabel": "Elaine e Família",
+    "primary": "Elaine Maria da Silva Ferreira",
     "members": [
-      "PABLO",
-      "RUTE"
+      "Elaine Maria da Silva Ferreira",
+      "Paulo Vitor Ferreira",
+      "Heitor Ferreira da Silva"
     ],
     "status": "pending"
   },
   {
     "id": "convite-48",
-    "invitationLabel": "YAGO E RAQUEL",
-    "primary": "RAQUEL",
+    "invitationLabel": "Isaque",
+    "primary": "Isaque da Silva Bezerra",
     "members": [
-      "RAQUEL",
-      "YAGO"
+      "Isaque da Silva Bezerra",
+      "Elizabete Maria da Silva Bezerra"
     ],
     "status": "pending"
   },
   {
     "id": "convite-49",
-    "invitationLabel": "SUELI",
-    "primary": "SUELI",
+    "invitationLabel": "Kaique e Família",
+    "primary": "Kaique da Silva Leal",
     "members": [
-      "SUELI"
+      "Kaique da Silva Leal",
+      "Sara da Cruz Leal Silva",
+      "Isaac da Silva Leal",
+      "Stella da Silva Leal"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "convite-50",
+    "invitationLabel": "Thiago e Família",
+    "primary": "Flavia D'Ecclesis",
+    "members": [
+      "Flavia D'Ecclesis",
+      "Thiago Gomez",
+      "Felipe Gomez",
+      "Santiago"
     ],
     "status": "pending"
   }
 ];
+
 
 function normalizeGuestName(value){
   return (value || "")
@@ -7948,13 +7962,23 @@ function normalizeGuestName(value){
 }
 
 const invitedIndex = new Map();
+const firstNameGroups = new Map();
 INVITED_FAMILIES.forEach(group => {
   group.members.forEach(member => {
-    const key = normalizeGuestName(member);
-    const matches = invitedIndex.get(key) || [];
+    const fullKey = normalizeGuestName(member);
+    const matches = invitedIndex.get(fullKey) || [];
     if(!matches.some(item => item.id === group.id)) matches.push(group);
-    invitedIndex.set(key, matches);
+    invitedIndex.set(fullKey, matches);
+
+    const firstName = fullKey.split(" ")[0];
+    const firstMatches = firstNameGroups.get(firstName) || [];
+    if(!firstMatches.some(item => item.id === group.id)) firstMatches.push(group);
+    firstNameGroups.set(firstName, firstMatches);
   });
+});
+// Só cria atalho pelo primeiro nome quando ele identifica um único convite na lista.
+firstNameGroups.forEach((matches, firstName) => {
+  if(matches.length === 1 && !invitedIndex.has(firstName)) invitedIndex.set(firstName, matches);
 });
 
 (function(){
