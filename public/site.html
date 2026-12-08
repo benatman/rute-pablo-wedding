@@ -10262,5 +10262,65 @@ body .card-description{
 }
 </style>
 
+<style>
+/* Presentes esgotados: estado visual baseado somente em pagamentos confirmados */
+#presentes .gift-image-wrap{position:relative;}
+#presentes .gift-card.is-sold{opacity:.88;}
+#presentes .gift-card.is-sold .gift-select{cursor:not-allowed;}
+#presentes .gift-card.is-sold .gift-select:hover img{transform:none;}
+#presentes .gift-sold-overlay{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  background:rgba(35,39,31,.48);color:#fff;font-size:12px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;pointer-events:none;
+}
+#presentes .gift-card.is-sold .gift-available{color:#8b6e54;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+</style>
+<script>
+(() => {
+  const STATUS_URL = "https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-gift-status";
+  const API_KEY = "sb_publishable_rxuEEibOL50SssR5nnBhwg_daaVV5ZN";
+  const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
+  async function refreshGiftAvailability(){
+    try{
+      const response = await fetch(STATUS_URL,{headers:{apikey:API_KEY},cache:"no-store"});
+      if(!response.ok) throw new Error("Não foi possível consultar a disponibilidade dos presentes.");
+      const data = await response.json();
+      const statusMap = new Map((data.gifts || []).map(g => [normalize(g.name)+"|"+Number(g.price_cents),!!g.sold]));
+      document.querySelectorAll("#presentes .gift-card[data-index]").forEach(card => {
+        const product = window.giftProducts?.[Number(card.dataset.index)];
+        if(!product) return;
+        const key = normalize(product.name)+"|"+Math.round(Number(product.price)*100);
+        const sold = statusMap.get(key) === true;
+        const button = card.querySelector(".gift-select");
+        const availability = card.querySelector(".gift-available");
+        const imageWrap = card.querySelector(".gift-image-wrap");
+        if(!button || !availability || !imageWrap) return;
+        card.classList.toggle("is-sold",sold);
+        button.disabled = sold;
+        button.setAttribute("aria-disabled",sold ? "true" : "false");
+        button.setAttribute("aria-label",sold ? product.name+" — esgotado" : "Escolher "+product.name);
+        availability.textContent = sold ? "Esgotado" : "Disponível";
+        let overlay = imageWrap.querySelector(".gift-sold-overlay");
+        if(sold && !overlay){
+          overlay = document.createElement("span");
+          overlay.className = "gift-sold-overlay";
+          overlay.textContent = "Esgotado";
+          imageWrap.appendChild(overlay);
+        } else if(!sold && overlay){
+          overlay.remove();
+        }
+      });
+    }catch(error){
+      console.warn("Não foi possível atualizar a disponibilidade dos presentes:",error);
+      // Em caso de falha de consulta, não marcar nenhum presente como esgotado.
+      // O checkout continua protegido pela validação definitiva no banco de dados.
+    }
+  }
+  refreshGiftAvailability();
+  window.setInterval(refreshGiftAvailability,30000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) refreshGiftAvailability();});
+})();
+</script>
+
 </body>
 </html>
