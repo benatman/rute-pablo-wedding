@@ -7079,69 +7079,35 @@ header a.brand.brand-logo img{
 </div>
 </div>
 <div class="checkout-divider"></div>
-<div class="payment-tabs">
-<button class="pay-tab active" data-pay="pix" type="button">PIX</button>
-<button class="pay-tab" data-pay="card" type="button">Cartão de crédito</button>
-</div>
-<div class="pay-panel active" id="payPix">
 <div class="pix-value-box">
-<span>Valor do presente</span>
-<strong id="pixGiftValue">R$ 0,00</strong>
+  <span>Valor do presente</span>
+  <strong id="pixGiftValue">R$ 0,00</strong>
 </div>
 <div class="pix-contribution-box" hidden="" id="pixContributionBox">
-<div class="pix-contribution-head">
-<div>
-<span class="pix-contribution-kicker">Contribuição via PIX</span>
-<strong>Escolha quanto deseja contribuir</strong>
+  <div class="pix-contribution-head">
+    <div>
+      <span class="pix-contribution-kicker">Contribuição</span>
+      <strong>Escolha quanto deseja contribuir</strong>
+    </div>
+    <span class="pix-minimum-badge" id="pixMinimumBadge"></span>
+  </div>
+  <p class="pix-contribution-text" id="pixContributionText"></p>
+  <label class="pix-amount-label" for="pixContributionAmount">Valor da contribuição</label>
+  <div class="pix-amount-input-wrap">
+    <span>R$</span>
+    <input id="pixContributionAmount" inputmode="decimal" min="1000" placeholder="1000" step="50" type="number"/>
+  </div>
+  <div class="pix-quick-values" id="pixQuickValues"></div>
+  <p class="pix-amount-error" id="pixAmountError"></p>
 </div>
-<span class="pix-minimum-badge" id="pixMinimumBadge"></span>
-</div>
-<p class="pix-contribution-text" id="pixContributionText"></p>
-<label class="pix-amount-label" for="pixContributionAmount">Valor da contribuição</label>
-<div class="pix-amount-input-wrap">
-<span>R$</span>
-<input id="pixContributionAmount" inputmode="decimal" min="1000" placeholder="1000" step="50" type="number"/>
-</div>
-<div class="pix-quick-values" id="pixQuickValues"></div>
-<p class="pix-amount-error" id="pixAmountError"></p>
-</div>
-<div class="pix-demo">
-<div class="pix-qr-wrap">
-<canvas aria-label="PIX do presente" height="220" id="pixQrCanvas" width="220"></canvas>
-</div>
-<div>
-<span>Pagamento via PIX</span>
-<strong id="pixKey">11940356176</strong>
-<div class="pix-recipient">
-<small>Favorecido</small><b>Pablo Ribeiro Tavares</b>
-<small>Cidade</small><b>Caieiras - SP</b>
-</div>
-<p class="pix-auto-value">
-            Para presentes acima de R$ 1.000,00, você pode escolher uma contribuição parcial respeitando o valor mínimo indicado.
-          </p>
-<button class="copy-pix-btn" id="copyPixBtn" type="button">Copiar chave PIX</button>
-</div>
-</div>
-<button class="btn primary checkout-action" id="finishPix" type="button">
-        Copiar PIX do presente
-      </button>
-</div>
-<div class="pay-panel" id="payCard">
 <div class="card-payment-info">
-<div class="kicker">Pagamento seguro</div>
-<h4>Cartão pela InfinitePay</h4>
-<p>
-          O presente e o valor escolhido serão enviados automaticamente
-          para o checkout seguro da InfinitePay.
-        </p>
+  <div class="kicker">Pagamento seguro</div>
+  <h4>PIX ou cartão pela InfinitePay</h4>
+  <p>Você será direcionado ao ambiente seguro da InfinitePay para escolher PIX ou cartão e concluir o pagamento.</p>
 </div>
-<button class="btn primary checkout-action infinitepay-btn" id="infinitePayBtn" type="button">
-        Pagar com cartão / InfinitePay
-      </button>
-<form class="demo-card-form" id="demoCardForm" style="display:none">
-<input type="text"/>
-</form>
-</div>
+<button class="btn primary checkout-action infinitepay-btn" id="finishPix" type="button">
+  Continuar para pagamento seguro
+</button>
 <p class="checkout-secure">
       PIX configurado para Pablo Ribeiro Tavares. Pagamentos com cartão são processados pela InfinitePay.
     </p>
@@ -7329,24 +7295,11 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-const finishPixBtn = document.getElementById('finishPix');
-if(finishPixBtn){
-  finishPixBtn.addEventListener('click', async () => {
-    const canvas = document.getElementById('pixQrCanvas');
-    const payload = canvas?.dataset.payload || '';
-    try{
-      await navigator.clipboard.writeText(payload);
-      checkoutSuccess.textContent = 'Código PIX copia e cola copiado. Abra o app do banco e conclua o pagamento.';
-    }catch(e){
-      checkoutSuccess.textContent = 'PIX preparado para o valor deste presente.';
-    }
-  });
-}
 </script>
 <script>
 const INFINITEPAY_HANDLE = "pablo-tavares";
 
-async function createInfinitePayCheckout(product) {
+async function createInfinitePayCheckout(product, amount) {
   const response = await fetch("https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-gift-checkout", {
     method: "POST",
     headers: {
@@ -7356,43 +7309,51 @@ async function createInfinitePayCheckout(product) {
     body: JSON.stringify({
       name: product.name,
       price: Number(product.price),
+      amount: Number(amount),
       payer_name: document.getElementById("name")?.value.trim() || null
     })
   });
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.url) {
-    throw new Error(data.error || "Não foi possível criar o checkout da InfinitePay.");
+    throw new Error(data.message || data.error || "Não foi possível criar o checkout da InfinitePay.");
   }
-
   return data.url;
 }
 
-const infinitePayBtn = document.getElementById("infinitePayBtn");
-if (infinitePayBtn) {
-  infinitePayBtn.addEventListener("click", async () => {
+const unifiedCheckoutBtn = document.getElementById("finishPix");
+if (unifiedCheckoutBtn) {
+  unifiedCheckoutBtn.addEventListener("click", async () => {
     if (!selectedGiftForPix) {
       checkoutSuccess.textContent = "Escolha um presente antes de continuar.";
       return;
     }
 
-    const oldText = infinitePayBtn.textContent;
-    infinitePayBtn.disabled = true;
-    infinitePayBtn.textContent = "Gerando checkout...";
+    const product = selectedGiftForPix;
+    const price = Number(product.price);
+    const input = document.getElementById("pixContributionAmount");
+    const amount = price > 1000 ? Number(input?.value) : price;
+    const min = price > 1000 ? 1000 : price;
+    if (!Number.isFinite(amount) || amount < min || amount > price) {
+      checkoutSuccess.textContent = "Confira o valor da contribuição antes de continuar.";
+      return;
+    }
 
+    const oldText = unifiedCheckoutBtn.textContent;
+    unifiedCheckoutBtn.disabled = true;
+    unifiedCheckoutBtn.textContent = "Gerando pagamento seguro...";
+    checkoutSuccess.textContent = "";
     try {
-      const checkoutUrl = await createInfinitePayCheckout(selectedGiftForPix);
-      // A InfinitePay não permite checkout dentro de iframe: redireciona a janela principal.
+      const checkoutUrl = await createInfinitePayCheckout(product, amount);
       window.top.location.href = checkoutUrl;
     } catch (err) {
       console.error("Falha ao iniciar InfinitePay:", err);
-      checkoutSuccess.textContent =
-        err instanceof Error
-          ? "Não foi possível conectar à InfinitePay: " + err.message
-          : "Não foi possível conectar à InfinitePay. Tente novamente.";
+      checkoutSuccess.textContent = err instanceof Error
+        ? err.message
+        : "Não foi possível conectar à InfinitePay. Tente novamente.";
     } finally {
-      infinitePayBtn.disabled = false;
-      infinitePayBtn.textContent = oldText;
+      unifiedCheckoutBtn.disabled = false;
+      unifiedCheckoutBtn.textContent = oldText;
     }
   });
 }
