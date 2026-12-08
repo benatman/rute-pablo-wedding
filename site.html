@@ -8282,8 +8282,7 @@ firstNameGroups.forEach((matches, firstName) => {
   const result = document.getElementById("rsvpResult");
   let activeGroup = null;
 
-  // Não oferecer autocomplete/lista geral de convidados.
-  // O convidado precisa digitar o nome completo para localizar o convite.
+  // A busca aceita nome completo ou trecho do nome e não exibe a lista inteira de convidados.
   if(nameInput){
     nameInput.removeAttribute('list');
     nameInput.setAttribute('autocomplete', 'off');
@@ -8347,12 +8346,25 @@ firstNameGroups.forEach((matches, firstName) => {
         },
         body: JSON.stringify({ name: nameInput.value.trim(), invitationLabel: group.invitationLabel })
       });
-      if(!response.ok) return;
-      const data = await response.json();
-      if(sequence !== phoneLookupSequence || activeGroup !== group || !data.phone) return;
+      const data = await response.json().catch(() => ({}));
+      if(sequence !== phoneLookupSequence || activeGroup !== group) return;
+      if(!response.ok){
+        console.warn('Consulta de telefone:', data.error || response.status);
+        lookupMessage.textContent = 'Convite localizado, mas não foi possível carregar o telefone. Você pode informá-lo manualmente.';
+        return;
+      }
+      if(!data.phone){
+        lookupMessage.textContent = 'Convite localizado. Este convite não possui telefone cadastrado; informe o número abaixo.';
+        return;
+      }
       phoneInput.value = data.phone;
       phoneInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }catch(error){ console.warn('Consulta de telefone do convite:', error); }
+    }catch(error){
+      console.warn('Consulta de telefone do convite:', error);
+      if(sequence === phoneLookupSequence && activeGroup === group){
+        lookupMessage.textContent = 'Convite localizado, mas não foi possível carregar o telefone. Informe-o manualmente.';
+      }
+    }
   }
 
   function unlockForm(group){
@@ -8441,7 +8453,12 @@ firstNameGroups.forEach((matches, firstName) => {
       lockForm();
       return;
     }
-    const matches = invitedIndex.get(normalized) || [];
+    const exactMatches = invitedIndex.get(normalized) || [];
+    // Aceita nome completo ou qualquer trecho contínuo do nome (ex.: "Benami Oesias").
+    // Se houver mais de um convite compatível, o convidado escolhe o correto.
+    const matches = exactMatches.length ? exactMatches : INVITED_FAMILIES.filter(group =>
+      group.members.some(member => normalizeGuestName(member).includes(normalized))
+    );
     if(matches.length === 0){
       lookupMessage.textContent = 'Nome não localizado na lista de convidados.';
       lookupMessage.className = 'guest-lookup-message full error';
@@ -8473,8 +8490,7 @@ firstNameGroups.forEach((matches, firstName) => {
   }
 
   if(nameInput){
-    // Não consultar durante a digitação: "Benami" pode ser o início
-    // de "Benami Tavares". Validar somente ao sair do campo.
+    // A busca é validada ao sair do campo para permitir digitar o nome parcial completo.
     nameInput.addEventListener('input', function(){
       lockForm();
       lookupMessage.textContent = '';
