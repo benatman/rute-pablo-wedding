@@ -10287,7 +10287,7 @@ body .card-description{
       const data = await response.json();
       const statusMap = new Map((data.gifts || []).map(g => [normalize(g.name)+"|"+Number(g.price_cents),!!g.sold]));
       document.querySelectorAll("#presentes .gift-card[data-index]").forEach(card => {
-        const product = window.giftProducts?.[Number(card.dataset.index)];
+        const product = typeof giftProducts !== "undefined" ? giftProducts[Number(card.dataset.index)] : null;
         if(!product) return;
         const key = normalize(product.name)+"|"+Math.round(Number(product.price)*100);
         const sold = statusMap.get(key) === true;
