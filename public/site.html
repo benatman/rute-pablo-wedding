@@ -7357,7 +7357,7 @@ async function createInfinitePayCheckout(product) {
     body: JSON.stringify({
       name: product.name,
       price: Number(product.price),
-      amount: Number(product.price),
+      amount: Number(window.__rpPixContributionAmount || product.price),
       payer_name: document.getElementById("name")?.value.trim() || null
     })
   });
@@ -10368,6 +10368,55 @@ body .card-description{
   }
 }
 </style>
+
+
+<style id="rp-live-gift-status">
+  .gift-card .gift-live-status{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 9px;border-radius:999px;background:#f0eee8;color:#555b48;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.04em}
+  .gift-card[data-live-unavailable="true"] .gift-select{cursor:not-allowed;opacity:.72}
+  .gift-card[data-live-unavailable="true"] .gift-live-status{background:#eee8df;color:#805b43}
+</style>
+<script id="rp-live-gift-status-sync">
+(function(){
+  const endpoint="https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-gift-status";
+  const extraIds={"1":"public-site-current-card-1","6":"public-site-v34-49"};
+  async function syncGiftAvailability(){
+    try{
+      const response=await fetch(endpoint,{method:"GET",headers:{"apikey":"sb_publishable_rxuEEibOL50SssR5nnBhwg_daaVV5ZN"},cache:"no-store"});
+      if(!response.ok) throw new Error("status_"+response.status);
+      const data=await response.json();
+      const byId=new Map((data.gifts||[]).map(g=>[g.external_id,g]));
+      document.querySelectorAll("#presentes .gift-card[data-index]").forEach(card=>{
+        const index=card.dataset.index;
+        const externalId=extraIds[index]||("site-index-"+index);
+        const gift=byId.get(externalId);
+        if(!gift) return;
+        const button=card.querySelector(".gift-select");
+        if(!button) return;
+        let status=card.querySelector(".gift-live-status");
+        if(!status){
+          status=document.createElement("span");
+          status.className="gift-live-status";
+          const body=card.querySelector(".gift-body");
+          if(body) body.appendChild(status);
+        }
+        const unavailable=!gift.available;
+        card.dataset.liveUnavailable=String(unavailable);
+        button.disabled=unavailable;
+        if(gift.sold) status.textContent="Presente esgotado";
+        else if(gift.reserved) status.textContent="Reservado temporariamente";
+        else if(!gift.available) status.textContent="Indisponível no momento";
+        else if(gift.pending_cents>0) status.textContent="Contribuição em andamento";
+        else status.textContent="Disponível para presentear";
+      });
+    }catch(error){
+      console.warn("Não foi possível atualizar a disponibilidade dos presentes.",error);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",syncGiftAvailability,{once:true});
+  else syncGiftAvailability();
+  window.setInterval(syncGiftAvailability,20000);
+})();
+</script>
 
 </body>
 </html>
