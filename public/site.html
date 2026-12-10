@@ -7407,580 +7407,7 @@ if (qs.get("presente") === "obrigado") {
 }
 </script>
 <script>
-/* V131 — lista oficial de 134 convidados, distribuída em 49 convites.
-   Todos iniciam como pendentes. Nomes repetidos pedem seleção do convite correto. */
-/* Lista atualizada a partir da planilha: 137 pessoas em 50 convites.
-   Busca por nome completo; primeiro nome funciona quando é único na lista. */
-const INVITED_FAMILIES = [
-  {
-    "id": "convite-01",
-    "invitationLabel": "Noivos",
-    "primary": "Pablo Ribeiro Tavares",
-    "members": [
-      "Pablo Ribeiro Tavares",
-      "Rute Alves dos Santos"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-02",
-    "invitationLabel": "Ricardo e Família",
-    "primary": "Ricardo Rocha Tavares",
-    "members": [
-      "Ricardo Rocha Tavares",
-      "Kelly Cristina Oliveira Tavares",
-      "Heloá Oliveira Tavares"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-03",
-    "invitationLabel": "Arthur e Gabriella",
-    "primary": "Gabriella Azevedo Lima",
-    "members": [
-      "Gabriella Azevedo Lima",
-      "Arthur Vinicius Oliveira Tavares"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-04",
-    "invitationLabel": "Benami e Família",
-    "primary": "Benami Oesias Rocha Tavares",
-    "members": [
-      "Benami Oesias Rocha Tavares",
-      "Juliana Pietropoli Ribeiro Tavares",
-      "Pietro Ribeiro Tavares",
-      "Julia Dutra Lima"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-05",
-    "invitationLabel": "Leandro e Família",
-    "primary": "Leandro Oliveira Gonçalves",
-    "members": [
-      "Leandro Oliveira Gonçalves",
-      "Ligia Pietropoli Ribeiro Gonçalves",
-      "Luan Ribeiro Gonçalves",
-      "Lorenzo Ribeiro Gonçalves",
-      "Luigi Ribeiro Gonçalves",
-      "Marya Eduarda Vieira Fernandes"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-06",
-    "invitationLabel": "Yago e Raquel",
-    "primary": "Yago Junqueira Amancio",
-    "members": [
-      "Yago Junqueira Amancio",
-      "Raquel Pereira do Nascimento Amancio"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-07",
-    "invitationLabel": "Aline e Família",
-    "primary": "Rafael Rocha de Jesus",
-    "members": [
-      "Rafael Rocha de Jesus",
-      "Bianca Letícia Rocha de Jesus",
-      "Fábio Lilian de Jesus",
-      "Aline Rocha Tavares",
-      "Daniely Andrade do Nascimento",
-      "Igor Henrique do Nascimento"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-08",
-    "invitationLabel": "Gabriel Felipe",
-    "primary": "Ana Cristina da Silva",
-    "members": [
-      "Ana Cristina da Silva",
-      "Gabriel Felipe da Silva"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-09",
-    "invitationLabel": "Lucas Henrique e Lais",
-    "primary": "Lucas Herique Alves da Silva",
-    "members": [
-      "Lucas Herique Alves da Silva",
-      "Laís Canuto Leite"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-10",
-    "invitationLabel": "Bruno e Família",
-    "primary": "Bruno Rocha de Souza",
-    "members": [
-      "Bruno Rocha de Souza",
-      "Yasmin Maria da Conceição",
-      "Stella Maria Rocha de Souza",
-      "Agatha Maria Rocha de Souza"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-11",
-    "invitationLabel": "Charles e Família",
-    "primary": "Charles dias nascimento",
-    "members": [
-      "Charles dias nascimento",
-      "Josiane Silva Cinquini",
-      "Maria Eduarda Silva dias nascimento"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-12",
-    "invitationLabel": "Coronel Caspirro",
-    "primary": "Samuel Mendes Caspirro",
-    "members": [
-      "Samuel Mendes Caspirro",
-      "Sandra Gabriel Caspirro"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-13",
-    "invitationLabel": "Leonardo e Camila",
-    "primary": "Leonardo Chioqueti Tavares",
-    "members": [
-      "Leonardo Chioqueti Tavares",
-      "Camila Albuquerque de Oliveira"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-14",
-    "invitationLabel": "Jonatas e Família",
-    "primary": "Jonatas Pietropoli Ribeiro",
-    "members": [
-      "Jonatas Pietropoli Ribeiro",
-      "Jessica Alves Pietropoli Ribeiro",
-      "Stella Alves Pietropoli Ribeiro",
-      "Lara Alves Pietropoli Ribeiro"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-15",
-    "invitationLabel": "Sueli",
-    "primary": "Sueli Pietropoli Ribeiro",
-    "members": [
-      "Sueli Pietropoli Ribeiro"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-16",
-    "invitationLabel": "Daniel e Família",
-    "primary": "Nicole Ribeiro Soares Frazão",
-    "members": [
-      "Nicole Ribeiro Soares Frazão",
-      "Daniel Rodrigues Souza Frazão",
-      "Vicente Ribeiro Frazão"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-17",
-    "invitationLabel": "Felipe Sousa e Família",
-    "primary": "Felipe Souza Santos",
-    "members": [
-      "Felipe Souza Santos",
-      "Emelly Cristiane da Silva",
-      "Helena Cipriano Santos",
-      "Isis Cipriano Santos"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-18",
-    "invitationLabel": "Fatima e Fernanda",
-    "primary": "Fátima Aparecida Faria de Souza",
-    "members": [
-      "Fátima Aparecida Faria de Souza",
-      "Fernanda Souza Santos"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-19",
-    "invitationLabel": "Jaqueline e Família",
-    "primary": "Jaqueline Souza Santos",
-    "members": [
-      "Jaqueline Souza Santos",
-      "Cristiano Marques Gama",
-      "Chloé Santos Gama"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-20",
-    "invitationLabel": "Ana Paula e Família",
-    "primary": "Rodrigo Rocha Tavares",
-    "members": [
-      "Rodrigo Rocha Tavares",
-      "Ana Paula Chioqueti Tavares",
-      "Lucas Chioqueti Tavares",
-      "Criscia Laura Chioqueti Tavares",
-      "Emelly Gomes de Sousa"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-21",
-    "invitationLabel": "Angela Cristina",
-    "primary": "Angela Cristina Rocha Nunes",
-    "members": [
-      "Angela Cristina Rocha Nunes",
-      "Mauro Luiz mariano"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-22",
-    "invitationLabel": "Ronaldo Júnior e Família",
-    "primary": "Ronaldo da Silva Júnior",
-    "members": [
-      "Ronaldo da Silva Júnior",
-      "Emily Oliveira Silva Scholze",
-      "Lorenzo Oliveira Silva"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-23",
-    "invitationLabel": "Tays e Família",
-    "primary": "Renato Luiz Tezzei",
-    "members": [
-      "Renato Luiz Tezzei",
-      "Tays Alves Tezzei",
-      "Luíza Alves Tezzei",
-      "Nicolle Alves Tezzei",
-      "João Otavio Souza de Oliveira"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-24",
-    "invitationLabel": "Dagmar e Rubens",
-    "primary": "Rubens Petri Júnior",
-    "members": [
-      "Rubens Petri Júnior",
-      "Dagmar Batista de Souza Petri"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-25",
-    "invitationLabel": "Família Jhow Car",
-    "primary": "Jhonatas Meira Tomaz",
-    "members": [
-      "Jhonatas Meira Tomaz",
-      "Jessica Meira Tomaz"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-26",
-    "invitationLabel": "Erlange e Família",
-    "primary": "Erlange Resende Silva",
-    "members": [
-      "Erlange Resende Silva",
-      "Kleber de Paula Silva",
-      "Rodrigo Gomes"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-27",
-    "invitationLabel": "Edson e Família",
-    "primary": "Edson Telles",
-    "members": [
-      "Edson Telles",
-      "Denise Telles"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-28",
-    "invitationLabel": "Denise e José Ailton",
-    "primary": "Denise Pietropoli Ribeiro",
-    "members": [
-      "Denise Pietropoli Ribeiro",
-      "José Ailton dos Santos"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-29",
-    "invitationLabel": "José e Teresa",
-    "primary": "Teresa Maria da Silva",
-    "members": [
-      "Teresa Maria da Silva",
-      "José Alves dos Santos Filho"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-30",
-    "invitationLabel": "Benami (Vô) e Gisele",
-    "primary": "Benami Posso Tavares",
-    "members": [
-      "Benami Posso Tavares",
-      "Giselle Uliana Tavares"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-31",
-    "invitationLabel": "Benjamin e Diva",
-    "primary": "Benjamin Posso Tavares",
-    "members": [
-      "Benjamin Posso Tavares",
-      "Diva de Almeida Tavares"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-32",
-    "invitationLabel": "Jeus e Família",
-    "primary": "Jeus Pinheiro e Olanda",
-    "members": [
-      "Jeus Pinheiro e Olanda",
-      "Izabel daRocha Olanda",
-      "Heoisa Rocha Olanda"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-33",
-    "invitationLabel": "Marcielene e Alex",
-    "primary": "Marcilene Pereira dos Santos Mercante",
-    "members": [
-      "Marcilene Pereira dos Santos Mercante",
-      "Alexandro de Almeida Mercante"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-34",
-    "invitationLabel": "Matheus e Família",
-    "primary": "Matheus Rocha de Olanda",
-    "members": [
-      "Matheus Rocha de Olanda",
-      "Thamires Cotrim Reatto de Olanda",
-      "Vicente Reatto de Olanda"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-35",
-    "invitationLabel": "Marcos e Adriana",
-    "primary": "Marcos Martins de Araújo",
-    "members": [
-      "Marcos Martins de Araújo",
-      "Adriana Ferreira Rodrigues Araujo"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-36",
-    "invitationLabel": "Emilly e Ricardo",
-    "primary": "Emmily Ferreira Rodrigues Araujo",
-    "members": [
-      "Emmily Ferreira Rodrigues Araujo",
-      "Ricardo Elias",
-      "Kaleb Araújo",
-      "Emanuelly Araújo"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-37",
-    "invitationLabel": "Mayara e Fabricio",
-    "primary": "Mayara Ferreira Rodrigues de Araújo",
-    "members": [
-      "Mayara Ferreira Rodrigues de Araújo",
-      "Fabrício dos Santos Gomes"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-38",
-    "invitationLabel": "Danilo Vaz e Luiz",
-    "primary": "Danilo Vaz",
-    "members": [
-      "Danilo Vaz",
-      "Luiz Henrique Ferreira"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-39",
-    "invitationLabel": "Andreia",
-    "primary": "Andreia Santos de Oliveira",
-    "members": [
-      "Andreia Santos de Oliveira",
-      "Diógenes Jesuino de Brito"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-40",
-    "invitationLabel": "Janinha e Família",
-    "primary": "Gabriel Pinheiro de Brito",
-    "members": [
-      "Gabriel Pinheiro de Brito",
-      "Genitajane Pinheiro de Olanda",
-      "Analicia Barbosa Vidal"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-41",
-    "invitationLabel": "Felipe e Família",
-    "primary": "Felipe Rocha Tavares",
-    "members": [
-      "Felipe Rocha Tavares",
-      "Michelle Santos Tavares"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-42",
-    "invitationLabel": "Gabriella e Kevim",
-    "primary": "GabrielleAparecida Santos Mariace",
-    "members": [
-      "GabrielleAparecida Santos Mariace",
-      "Kelvin Souza Dantas"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-43",
-    "invitationLabel": "Tainah e Glauco",
-    "primary": "Tainah Jokinen Nunes",
-    "members": [
-      "Tainah Jokinen Nunes",
-      "Glauco Luiz Gomes Bronstein"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-44",
-    "invitationLabel": "Natalia Molina e Victor",
-    "primary": "Natalia Aparecida Valin Molina",
-    "members": [
-      "Natalia Aparecida Valin Molina",
-      "Victor Monteiro da Silva"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-45",
-    "invitationLabel": "Barbara e Vinicius",
-    "primary": "Barbara Kurgonas",
-    "members": [
-      "Barbara Kurgonas",
-      "Vinicius Durval Badain de Abulquerque"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-46",
-    "invitationLabel": "Joice e Suriel",
-    "primary": "Joice Kely da Silva Ribeiro",
-    "members": [
-      "Joice Kely da Silva Ribeiro",
-      "Suriel Ribeiro dos Santos"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-47",
-    "invitationLabel": "Elaine e Família",
-    "primary": "Elaine Maria da Silva Ferreira",
-    "members": [
-      "Elaine Maria da Silva Ferreira",
-      "Paulo Vitor Ferreira",
-      "Heitor Ferreira da Silva"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-48",
-    "invitationLabel": "Isaque",
-    "primary": "Isaque da Silva Bezerra",
-    "members": [
-      "Isaque da Silva Bezerra",
-      "Elizabete Maria da Silva Bezerra"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-49",
-    "invitationLabel": "Kaique e Família",
-    "primary": "Kaique da Silva Leal",
-    "members": [
-      "Kaique da Silva Leal",
-      "Sara da Cruz Leal Silva",
-      "Isaac da Silva Leal",
-      "Stella da Silva Leal"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "convite-50",
-    "invitationLabel": "Thiago e Família",
-    "primary": "Flavia D'Ecclesis",
-    "members": [
-      "Flavia D'Ecclesis",
-      "Thiago Gomez",
-      "Felipe Gomez",
-      "Santiago"
-    ],
-    "status": "pending"
-  }
-];
-
-
-function normalizeGuestName(value){
-  return (value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-}
-
-const invitedIndex = new Map();
-const firstNameGroups = new Map();
-INVITED_FAMILIES.forEach(group => {
-  group.members.forEach(member => {
-    const fullKey = normalizeGuestName(member);
-    const matches = invitedIndex.get(fullKey) || [];
-    if(!matches.some(item => item.id === group.id)) matches.push(group);
-    invitedIndex.set(fullKey, matches);
-
-    const firstName = fullKey.split(" ")[0];
-    const firstMatches = firstNameGroups.get(firstName) || [];
-    if(!firstMatches.some(item => item.id === group.id)) firstMatches.push(group);
-    firstNameGroups.set(firstName, firstMatches);
-  });
-});
-// Só cria atalho pelo primeiro nome quando ele identifica um único convite na lista.
-firstNameGroups.forEach((matches, firstName) => {
-  if(matches.length === 1 && !invitedIndex.has(firstName)) invitedIndex.set(firstName, matches);
-});
-
+/* RSVP dinâmico — consulta a lista atual do Painel dos Noivos no Supabase. */
 (function(){
   const form = document.getElementById("rsvpForm");
   const nameInput = document.getElementById("name");
@@ -7989,252 +7416,143 @@ firstNameGroups.forEach((matches, firstName) => {
   const guestsInput = document.getElementById("guests");
   const familyWrap = document.getElementById("familyMembersWrap");
   const familyMembers = document.getElementById("familyMembers");
-  const familyHeadSmall = familyWrap ? familyWrap.querySelector('.family-members-head small') : null;
+  const familyHeadSmall = familyWrap ? familyWrap.querySelector(".family-members-head small") : null;
   const lookupMessage = document.getElementById("guestLookupMessage");
   const submit = document.getElementById("rsvpSubmit");
   const result = document.getElementById("rsvpResult");
+  const API = "https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-invitation-lookup";
+  const API_KEY = "sb_publishable_rxuEEibOL50SssR5nnBhwg_daaVV5ZN";
   let activeGroup = null;
-
-  // A busca aceita nome completo ou trecho do nome e não exibe a lista inteira de convidados.
-  if(nameInput){
-    nameInput.removeAttribute('list');
-    nameInput.setAttribute('autocomplete', 'off');
-    nameInput.setAttribute('autocapitalize', 'words');
-    nameInput.setAttribute('spellcheck', 'false');
-  }
+  let lookupSequence = 0;
 
   function formatGuestName(value){
-    const particles = new Set(['de','da','do','das','dos','e']);
-    return String(value || '')
-      .trim()
-      .replace(/\s+/g, ' ')
-      .toLocaleLowerCase('pt-BR')
-      .split(' ')
-      .map((word, index) => {
+    const particles = new Set(["de","da","do","das","dos","e"]);
+    return String(value || "").trim().replace(/\s+/g," ").toLocaleLowerCase("pt-BR")
+      .split(" ").map((word,index)=>{
         if(!word) return word;
-        if(index > 0 && particles.has(word)) return word;
-        return word.charAt(0).toLocaleUpperCase('pt-BR') + word.slice(1);
-      })
-      .join(' ');
+        if(index>0 && particles.has(word)) return word;
+        return word.charAt(0).toLocaleUpperCase("pt-BR")+word.slice(1);
+      }).join(" ");
   }
-
-  // Padroniza os nomes que aparecem no RSVP sem alterar a chave de busca.
-  INVITED_FAMILIES.forEach(group => {
-    group.invitationLabel = formatGuestName(group.invitationLabel);
-    group.primary = formatGuestName(group.primary);
-    group.members = group.members.map(formatGuestName);
-  });
-
   function lockForm(){
-    activeGroup = null;
-    window.__rpActiveInvitationLabel = '';
-    if(attendance){ attendance.disabled = true; attendance.value = ''; }
-    if(guestsInput){
-      guestsInput.disabled = true;
-      guestsInput.readOnly = true;
-      guestsInput.value = 1;
-      guestsInput.min = 1;
-      guestsInput.max = 1;
-      guestsInput.setAttribute('aria-readonly', 'true');
-      guestsInput.setAttribute('title', 'A quantidade será definida automaticamente conforme este convite.');
-    }
-    if(submit) submit.disabled = true;
-    if(familyWrap) familyWrap.classList.remove('visible');
-    if(familyMembers) familyMembers.innerHTML = '';
-    if(result) result.textContent = '';
-    if(phoneInput) phoneInput.value = '';
+    activeGroup=null;
+    window.__rpActiveInvitationLabel="";
+    if(attendance){attendance.disabled=true;attendance.value="";}
+    if(guestsInput){guestsInput.disabled=true;guestsInput.readOnly=true;guestsInput.value=1;guestsInput.min=1;guestsInput.max=1;guestsInput.setAttribute("aria-readonly","true");}
+    if(submit) submit.disabled=true;
+    if(familyWrap) familyWrap.classList.remove("visible");
+    if(familyMembers) familyMembers.innerHTML="";
+    if(result) result.textContent="";
+    if(phoneInput) phoneInput.value="";
   }
-
-  let phoneLookupSequence = 0;
-  async function fillInvitationPhone(group){
-    const sequence = ++phoneLookupSequence;
+  async function fillInvitationPhone(group, searchedName, sequence){
     if(!phoneInput) return;
-    phoneInput.value = '';
+    phoneInput.value="";
     try{
-      const response = await fetch('https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-invitation-phone', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': 'sb_publishable_rxuEEibOL50SssR5nnBhwg_daaVV5ZN'
-        },
-        body: JSON.stringify({ name: nameInput.value.trim(), invitationLabel: group.invitationLabel })
+      const response=await fetch("https://ihijvdosooxlmrdcdggt.supabase.co/functions/v1/public-site-invitation-phone",{
+        method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY},
+        body:JSON.stringify({name:searchedName,invitationLabel:group.invitationLabel})
       });
-      const data = await response.json().catch(() => ({}));
-      if(sequence !== phoneLookupSequence || activeGroup !== group) return;
-      if(!response.ok){
-        console.warn('Consulta de telefone:', data.error || response.status);
-        lookupMessage.textContent = 'Convite localizado, mas não foi possível carregar o telefone. Você pode informá-lo manualmente.';
-        return;
+      const data=await response.json().catch(()=>({}));
+      if(sequence!==lookupSequence || activeGroup!==group) return;
+      if(response.ok && data.phone){
+        phoneInput.value=data.phone;
+        phoneInput.dispatchEvent(new Event("input",{bubbles:true}));
+      }else if(response.ok){
+        lookupMessage.textContent="Convite localizado. Informe seu telefone abaixo.";
+      }else{
+        lookupMessage.textContent="Convite localizado. Informe seu telefone abaixo.";
       }
-      if(!data.phone){
-        lookupMessage.textContent = 'Convite localizado. Este convite não possui telefone cadastrado; informe o número abaixo.';
-        return;
-      }
-      phoneInput.value = data.phone;
-      phoneInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }catch(error){
-      console.warn('Consulta de telefone do convite:', error);
-      if(sequence === phoneLookupSequence && activeGroup === group){
-        lookupMessage.textContent = 'Convite localizado, mas não foi possível carregar o telefone. Informe-o manualmente.';
-      }
-    }
+    }catch(error){console.warn("Consulta de telefone:",error);}
   }
-
-  function unlockForm(group){
-    activeGroup = group;
-    window.__rpActiveInvitationLabel = group.invitationLabel;
-    fillInvitationPhone(group);
-    if(attendance) attendance.disabled = false;
-    if(guestsInput){
-      guestsInput.value = group.members.length;
-      guestsInput.min = group.members.length;
-      guestsInput.max = group.members.length;
-      guestsInput.readOnly = true;
-      guestsInput.disabled = false;
-      guestsInput.setAttribute('aria-readonly', 'true');
-      guestsInput.setAttribute('title', 'A quantidade de pessoas é definida automaticamente conforme o convite localizado.');
+  function renderFamilyCards(searchedName){
+    if(!familyMembers||!familyWrap||!activeGroup) return;
+    familyMembers.innerHTML="";
+    if(attendance && attendance.value.toLowerCase().includes("não")){
+      familyWrap.classList.remove("visible");return;
     }
-    if(submit) submit.disabled = false;
-    renderFamilyCards();
-  }
-
-  function renderFamilyCards(){
-    if(!familyMembers || !familyWrap || !activeGroup) return;
-    familyMembers.innerHTML = '';
-    if(attendance && attendance.value.toLowerCase().includes('não')){
-      familyWrap.classList.remove('visible');
-      return;
-    }
-    familyWrap.classList.add('visible');
-    if(familyHeadSmall){
-      familyHeadSmall.textContent = 'Os nomes abaixo já pertencem a este convite. A quantidade é automática. Se alguém não for comparecer, basta desmarcar essa pessoa.';
-    }
-    const searchedName = normalizeGuestName(nameInput.value);
-    activeGroup.members.forEach((member, index) => {
-      const memberId = 'family_guest_' + index;
-      const card = document.createElement('label');
-      card.className = 'family-fixed-card';
-      card.setAttribute('for', memberId);
-      const checkWrap = document.createElement('span');
-      checkWrap.className = 'family-check-wrap';
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.id = memberId;
-      checkbox.className = 'family-attendance-checkbox';
-      checkbox.value = member;
-      checkbox.checked = true;
-      const checkUi = document.createElement('span');
-      checkUi.className = 'family-check-ui';
-      checkWrap.append(checkbox, checkUi);
-      const copy = document.createElement('span');
-      copy.className = 'family-fixed-copy';
-      const strong = document.createElement('strong');
-      strong.textContent = member;
-      const small = document.createElement('small');
-      small.textContent = normalizeGuestName(member) === searchedName ? 'Nome localizado no convite' : 'Integrante deste convite';
-      copy.append(strong, small);
-      const lock = document.createElement('span');
-      lock.className = 'family-lock';
-      lock.setAttribute('aria-hidden', 'true');
-      lock.textContent = '✓';
-      card.append(checkWrap, copy, lock);
-      familyMembers.appendChild(card);
+    familyWrap.classList.add("visible");
+    if(familyHeadSmall) familyHeadSmall.textContent="Os nomes abaixo pertencem a este convite. A quantidade é automática. Se alguém não for comparecer, basta desmarcar essa pessoa.";
+    const normalizedSearch=String(searchedName||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    activeGroup.members.forEach((member,index)=>{
+      const memberId="family_guest_"+index;
+      const card=document.createElement("label");card.className="family-fixed-card";card.setAttribute("for",memberId);
+      const checkWrap=document.createElement("span");checkWrap.className="family-check-wrap";
+      const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.id=memberId;checkbox.className="family-attendance-checkbox";checkbox.value=member;checkbox.checked=true;
+      const checkUi=document.createElement("span");checkUi.className="family-check-ui";checkWrap.append(checkbox,checkUi);
+      const copy=document.createElement("span");copy.className="family-fixed-copy";
+      const strong=document.createElement("strong");strong.textContent=member;
+      const small=document.createElement("small");small.textContent=member.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()===normalizedSearch?"Nome localizado no convite":"Integrante deste convite";
+      copy.append(strong,small);
+      const lock=document.createElement("span");lock.className="family-lock";lock.setAttribute("aria-hidden","true");lock.textContent="✓";
+      card.append(checkWrap,copy,lock);familyMembers.appendChild(card);
     });
-    const note = document.createElement('div');
-    note.className = 'family-members-note';
-    const noteStrong = document.createElement('strong');
-    noteStrong.textContent = 'Convite identificado: ';
-    note.append(noteStrong, document.createTextNode(groupCountText(activeGroup.members.length)));
+    const note=document.createElement("div");note.className="family-members-note";
+    const noteStrong=document.createElement("strong");noteStrong.textContent="Convite identificado: ";
+    note.append(noteStrong,document.createTextNode(activeGroup.members.length+" "+(activeGroup.members.length===1?"pessoa autorizada.":"pessoas autorizadas.")));
     familyMembers.appendChild(note);
   }
-
-  function groupCountText(count){
-    return count + (count === 1 ? ' pessoa autorizada.' : ' pessoas autorizadas.');
+  function unlockForm(group,searchedName,sequence){
+    activeGroup=group;window.__rpActiveInvitationLabel=group.invitationLabel;
+    if(attendance) attendance.disabled=false;
+    if(guestsInput){guestsInput.value=group.members.length;guestsInput.min=group.members.length;guestsInput.max=group.members.length;guestsInput.readOnly=true;guestsInput.disabled=false;guestsInput.setAttribute("aria-readonly","true");}
+    if(submit) submit.disabled=false;
+    renderFamilyCards(searchedName);
+    fillInvitationPhone(group,searchedName,sequence);
   }
-
-  function selectGroup(group){
-    if(nameInput) nameInput.value = formatGuestName(nameInput.value);
-    lookupMessage.textContent = 'Convite localizado.';
-    lookupMessage.className = 'guest-lookup-message full ok';
-    unlockForm(group);
-  }
-
-  function lookupGuest(){
-    const normalized = normalizeGuestName(nameInput.value);
-    if(!normalized){
-      lookupMessage.textContent = '';
-      lookupMessage.className = 'guest-lookup-message full';
-      lockForm();
-      return;
+  async function lookupGuest(){
+    const searchedName=nameInput?.value.trim()||"";
+    if(searchedName.length<3){
+      lookupMessage.textContent="Informe pelo menos três letras do nome para localizar o convite.";
+      lookupMessage.className="guest-lookup-message full error";lockForm();return;
     }
-    const exactMatches = invitedIndex.get(normalized) || [];
-    // Aceita nome completo ou qualquer trecho contínuo do nome (ex.: "Benami Oesias").
-    // Se houver mais de um convite compatível, o convidado escolhe o correto.
-    const matches = exactMatches.length ? exactMatches : INVITED_FAMILIES.filter(group =>
-      group.members.some(member => normalizeGuestName(member).includes(normalized))
-    );
-    if(matches.length === 0){
-      lookupMessage.textContent = 'Nome não localizado na lista de convidados.';
-      lookupMessage.className = 'guest-lookup-message full error';
-      lockForm();
-      return;
-    }
-    if(matches.length === 1){
-      selectGroup(matches[0]);
-      return;
-    }
+    const sequence=++lookupSequence;
     lockForm();
-    lookupMessage.textContent = 'Este nome está associado a mais de um convite. Para proteger a privacidade dos convidados, a lista de convites não será exibida. Peça ao responsável pelo convite para realizar a confirmação.';
-    lookupMessage.className = 'guest-lookup-message full error';
+    lookupMessage.textContent="Consultando a lista atual de convidados…";
+    lookupMessage.className="guest-lookup-message full";
+    try{
+      const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY},body:JSON.stringify({name:searchedName})});
+      const data=await response.json().catch(()=>({}));
+      if(sequence!==lookupSequence) return;
+      if(!response.ok){
+        lookupMessage.textContent=data.error||"Não foi possível localizar o convite.";
+        lookupMessage.className="guest-lookup-message full error";return;
+      }
+      if(!data.invitationLabel||!Array.isArray(data.members)||!data.members.length){
+        lookupMessage.textContent="O convite foi encontrado, mas não foi possível carregar seus integrantes.";
+        lookupMessage.className="guest-lookup-message full error";return;
+      }
+      nameInput.value=formatGuestName(searchedName);
+      lookupMessage.textContent="Convite localizado e atualizado.";
+      lookupMessage.className="guest-lookup-message full ok";
+      unlockForm({invitationLabel:data.invitationLabel,members:data.members},searchedName,sequence);
+    }catch(error){
+      console.error("Consulta dinâmica de convidados:",error);
+      if(sequence===lookupSequence){
+        lookupMessage.textContent="Não foi possível consultar a lista agora. Tente novamente.";
+        lookupMessage.className="guest-lookup-message full error";
+      }
+    }
   }
-
   if(nameInput){
-    // No celular, não consultar enquanto a pessoa digita: nomes como
-    // "Benami" podem ser apenas o começo de "Benami Tavares".
-    // A busca acontece somente quando o campo perde o foco.
-    nameInput.addEventListener('input', function(){
-      lockForm();
-      lookupMessage.textContent = '';
-      lookupMessage.className = 'guest-lookup-message full';
+    nameInput.removeAttribute("list");nameInput.setAttribute("autocomplete","off");
+    nameInput.setAttribute("autocapitalize","words");nameInput.setAttribute("spellcheck","false");
+    nameInput.addEventListener("input",function(){
+      lookupSequence++;lockForm();lookupMessage.textContent="";lookupMessage.className="guest-lookup-message full";
     });
-    nameInput.addEventListener('blur', function(){
-      nameInput.value = formatGuestName(nameInput.value);
-      lookupGuest();
+    nameInput.addEventListener("blur",function(){nameInput.value=formatGuestName(nameInput.value);lookupGuest();});
+    nameInput.addEventListener("keydown",function(event){
+      if(event.key==="Enter"){event.preventDefault();nameInput.blur();}
     });
   }
   if(guestsInput){
-    ['keydown','keypress','keyup','wheel'].forEach(evt => guestsInput.addEventListener(evt, event => event.preventDefault(), {passive:false}));
-    guestsInput.addEventListener('focus', () => guestsInput.blur());
+    ["keydown","keypress","keyup","wheel"].forEach(evt=>guestsInput.addEventListener(evt,event=>event.preventDefault(),{passive:false}));
+    guestsInput.addEventListener("focus",()=>guestsInput.blur());
   }
-  if(attendance) attendance.addEventListener('change', renderFamilyCards);
-  if(form){
-    form.addEventListener('submit', function(event){
-      if(!activeGroup) lookupGuest();
-      if(!activeGroup){
-        event.preventDefault();
-        if(result) result.textContent = 'Selecione o convite correto para continuar.';
-        return;
-      }
-      if(attendance && !attendance.value){
-        event.preventDefault();
-        if(result) result.textContent = 'Selecione se haverá presença neste convite.';
-        return;
-      }
-      if(attendance && attendance.value.toLowerCase().includes('não')){
-        event.preventDefault();
-        if(result) result.textContent = 'Ausência registrada com sucesso.';
-        return;
-      }
-      const checked = [...document.querySelectorAll('.family-attendance-checkbox:checked')].map(input => input.value);
-      if(!checked.length){
-        event.preventDefault();
-        if(result) result.textContent = 'Selecione ao menos uma pessoa do convite que estará presente.';
-        return;
-      }
-      event.preventDefault();
-      if(result) result.textContent = 'Presença registrada para: ' + checked.join(', ') + '.';
-    });
-  }
+  if(attendance) attendance.addEventListener("change",()=>renderFamilyCards(nameInput?.value||""));
+  if(form) form.addEventListener("submit",function(event){
+    if(!activeGroup){event.preventDefault();lookupGuest();}
+  });
   lockForm();
 })();
 </script>
