@@ -7851,7 +7851,7 @@ if (qs.get("presente") === "obrigado") {
       contributionBox.hidden = false;
       contributionInput.min = currentMinimum;
       contributionInput.max = price;
-      contributionInput.step = 50;
+      contributionInput.step = '0.01';
       minimumBadge.textContent = 'Mínimo ' + moneyBR(currentMinimum);
       contributionText.textContent =
         'O presente custa ' + moneyBR(price) +
@@ -7898,8 +7898,14 @@ if (qs.get("presente") === "obrigado") {
       regeneratePix(value);
     });
 
-    contributionInput.addEventListener('change', function(){
-      setAmount(this.value);
+    // Finaliza e formata o valor somente ao sair do campo.
+    // Evita que eventos change durante a digitação interrompam a edição.
+    contributionInput.addEventListener('blur', function(){
+      const value = Number(this.value);
+      const price = Number(currentGift?.price || 0);
+      if(Number.isFinite(value) && value >= currentMinimum && value <= price){
+        setAmount(value);
+      }
     });
   }
 
